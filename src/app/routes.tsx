@@ -10,6 +10,8 @@ const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 const ProjectDetailPage = lazy(() => import("../pages/ProjectDetailPage"));
 const ProjectsPage = lazy(() => import("../pages/ProjectsPage"));
 const UnderConstructionPage = lazy(() => import("../pages/UnderConstructionPage"));
+// Solo en desarrollo: en producción la ruta no existe y el import se elimina del bundle
+const StyleGuidePage = import.meta.env.DEV ? lazy(() => import("../pages/StyleGuidePage")) : null;
 
 const AppRoutes = () => {
   return (
@@ -21,6 +23,7 @@ const AppRoutes = () => {
         <Route path="/proyecto/:slug" element={<ProjectDetailPage />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/creando" element={<UnderConstructionPage />} />
+        {StyleGuidePage && <Route path="/style-guide" element={<StyleGuidePage />} />}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
