@@ -100,7 +100,8 @@ feature/* · fix/* · style/* · refactor/* · chore/* · docs/*
 - Toda rama sale de `dev` actualizado. Una rama = una tarea = un PR hacia `dev`.
 - Nombres de rama en minúsculas, español y con guiones (ej. `fix/errores-y-contenido-urgente`).
 - Commits: `tipo: Descripción en español` (`feat`, `fix`, `refactor`, `style`, `docs`, `chore`; promociones con `release`).
-- `main`, `test` y `dev` están protegidas en GitHub: PR obligatorio, sin force push, sin borrado y sin bypass. Desde la Fase 2b el check `ci` también es obligatorio.
+- `main`, `test` y `dev` están protegidas en GitHub: PR obligatorio, sin force push, sin borrado y sin bypass.
+- **El check `ci` debe estar en verde para hacer merge.** Lo corre GitHub Actions (`.github/workflows/ci.yml`) en cada PR hacia `dev`, `test` o `main` y en cada push a `dev`, con la versión de Node de `.nvmrc`.
 - Las ramas de trabajo se borran solo cuando su cambio llegó a `main`. Nunca se borran `dev`, `test` ni `main`.
 
 Los PR usan la plantilla [.github/pull_request_template.md](.github/pull_request_template.md).
