@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { FaGithub } from "react-icons/fa";
 import { FiArrowLeft, FiArrowRight, FiExternalLink } from "react-icons/fi";
 import { Link, Navigate, useParams } from "react-router-dom";
+import PageMeta from "../components/layout/PageMeta";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -36,6 +37,7 @@ const ProjectDetailPage = () => {
 
   return (
     <article className="mx-auto w-full max-w-4xl px-5 py-12 sm:px-8 md:py-16">
+      <PageMeta title={project.title} description={project.summary} image={project.image || undefined} />
       <Link to="/proyectos" className="mb-8 inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink">
         <FiArrowLeft aria-hidden="true" /> Todos los proyectos
       </Link>

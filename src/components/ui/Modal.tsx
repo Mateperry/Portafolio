@@ -71,7 +71,9 @@ const Modal = ({ isOpen, onClose, title, children, className }: ModalProps) => {
   if (!isOpen) return null;
 
   return createPortal(
+    // Fondo: el clic fuera cierra; por teclado se cierra con Escape (listener de arriba)
     <div
+      role="presentation"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/30 p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();

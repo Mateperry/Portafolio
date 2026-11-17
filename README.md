@@ -41,6 +41,8 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Sirve el build en local |
 | `npm run lint` | ESLint sobre todo el repo |
 | `npm run typecheck` | Verificación de tipos de TypeScript (sin generar archivos) |
+| `npm run og` | Regenera `public/og.png` (imagen para compartir, 1200×630) |
+| `npm run sitemap` | Regenera `public/sitemap.xml` con las rutas y los slugs de proyectos |
 | `npm test` | Pruebas con Vitest (una corrida) |
 | `npm run test:watch` | Pruebas en modo observación |
 
@@ -138,6 +140,10 @@ feature/* · fix/* · style/* · refactor/* · chore/* · docs/*
 - Las ramas de trabajo se borran solo cuando su cambio llegó a `main`. Nunca se borran `dev`, `test` ni `main`.
 
 Los PR usan la plantilla [.github/pull_request_template.md](.github/pull_request_template.md).
+
+## SEO y dominio
+
+El dominio público está en `src/data/site.ts` (`SITE_URL`). Si cambia, actualízalo también en `index.html` (canonical, Open Graph y JSON-LD) y en `public/robots.txt`, y corre `npm run sitemap`. Cada página define su título y descripción con el componente `PageMeta`.
 
 ## Despliegue en Vercel
 

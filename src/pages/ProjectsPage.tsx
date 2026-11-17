@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import PageMeta from "../components/layout/PageMeta";
 import { ChipButton } from "../components/ui/Chip";
 import Section from "../components/ui/Section";
 import { getOrderedProjects } from "../data/projects";
@@ -31,6 +32,8 @@ const ProjectsPage = () => {
   };
 
   return (
+    <>
+    <PageMeta title="Proyectos" description="Proyectos Full Stack y Frontend de Mateo Castro, contados como casos de estudio." />
     <Section
       as="h1"
       eyebrow="Proyectos"
@@ -57,6 +60,7 @@ const ProjectsPage = () => {
         </p>
       )}
     </Section>
+    </>
   );
 };
 

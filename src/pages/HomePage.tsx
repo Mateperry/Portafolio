@@ -1,3 +1,4 @@
+import PageMeta from "../components/layout/PageMeta";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { profile } from "../data/profile";
@@ -8,6 +9,7 @@ import SkillsSection from "../features/skills/SkillsSection";
 const HomePage = () => {
   return (
     <>
+      <PageMeta />
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-12 pt-12 sm:px-8 md:grid-cols-[1.2fr_1fr] md:pt-20">
         <div>
           <p className="glass mb-6 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs text-ink">

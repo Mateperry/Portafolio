@@ -1,9 +1,12 @@
+import PageMeta from "../components/layout/PageMeta";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import underConstructionImage from "../assets/images/imagencreando.webp";
 
 const UnderConstructionPage = () => {
   return (
+    <>
+    <PageMeta title="En construcción" />
     <section className="mx-auto flex min-h-[60vh] max-w-4xl items-center px-5 py-16">
       <Card className="grid w-full items-center gap-8 p-8 sm:p-10 md:grid-cols-2">
         <div>
@@ -24,6 +27,7 @@ const UnderConstructionPage = () => {
         />
       </Card>
     </section>
+    </>
   );
 };
 

@@ -1,3 +1,4 @@
+import PageMeta from "../components/layout/PageMeta";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { Chip } from "../components/ui/Chip";
@@ -36,6 +37,7 @@ const learning = technologies.filter((tech) => tech.level === "learning");
 const AboutPage = () => {
   return (
     <>
+      <PageMeta title="Sobre mí" description={`Conoce a ${profile.fullName}: formación, experiencia y lo que está aprendiendo.`} />
       <Section as="h1" eyebrow="Sobre mí" title={profile.fullName} subtitle={profile.headline}>
         <div className="grid items-start gap-8 md:grid-cols-[280px_1fr]">
           <Card className="mx-auto w-full max-w-[280px] overflow-hidden p-2">

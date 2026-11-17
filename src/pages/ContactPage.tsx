@@ -1,5 +1,6 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FiFileText, FiMail } from "react-icons/fi";
+import PageMeta from "../components/layout/PageMeta";
 import Card from "../components/ui/Card";
 import Section from "../components/ui/Section";
 import { profile } from "../data/profile";
@@ -10,6 +11,8 @@ const linkClass =
 
 const ContactPage = () => {
   return (
+    <>
+    <PageMeta title="Contacto" description={`Escríbele a ${profile.name} sobre un proyecto o una vacante.`} />
     <Section
       as="h1"
       eyebrow="Contacto"
@@ -51,6 +54,7 @@ const ContactPage = () => {
         </Card>
       </div>
     </Section>
+    </>
   );
 };
 

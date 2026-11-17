@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 
 const fieldClasses = (hasError: boolean, className?: string) =>
   cn(
-    "w-full rounded-sm border bg-surface-muted px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70",
+    "w-full rounded-sm border bg-surface-muted px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted",
     "transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30",
     hasError ? "border-danger" : "border-line",
     className,

@@ -6,7 +6,8 @@ export type BadgeTone = "neutral" | "accent" | "cyan" | "success";
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: "bg-surface-muted text-ink-muted",
   accent: "bg-accent-soft text-accent",
-  cyan: "bg-cyan/10 text-cyan",
+  // Borde en vez de fondo: cian sobre fondo tintado no llega a 4,5:1 en tema claro
+  cyan: "border border-cyan/40 text-cyan",
   success: "bg-success/10 text-success",
 };
 
