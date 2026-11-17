@@ -135,10 +135,11 @@ const ProyectosInicio = () => {
 
         {/* Botón final */}
         <div className="mt-12 flex justify-center">
-          <Link to="/proyectos">
-            <button className="px-6 py-3 bg-white text-black rounded-full font-medium hover:opacity-90">
-              Ver más proyectos
-            </button>
+          <Link
+            to="/proyectos"
+            className="px-6 py-3 bg-white text-black rounded-full font-medium hover:opacity-90"
+          >
+            Ver más proyectos
           </Link>
         </div>
       </div>

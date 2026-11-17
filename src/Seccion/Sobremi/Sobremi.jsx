@@ -40,7 +40,7 @@ const SobreMi = () => {
           <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
             <img
               src={img2}
-              alt="Avatar"
+              alt="Foto de Mateo Castro"
               className="w-full h-full object-cover"
             />
           </div>
@@ -48,6 +48,7 @@ const SobreMi = () => {
             <a
               href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view"
               target="_blank"
+              rel="noopener noreferrer"
               className="bg-white text-black font-medium px-4 py-1 rounded hover:bg-gray-200 transition"
             >
               CV
@@ -55,6 +56,7 @@ const SobreMi = () => {
             <a
               href="https://github.com/Mateperry"
               target="_blank"
+              rel="noopener noreferrer"
               className="bg-black text-white font-medium px-4 py-1 rounded hover:bg-gray-800 transition"
             >
               Proyecto GitHub
@@ -65,7 +67,7 @@ const SobreMi = () => {
 
       {/* Contenido */}
       <div className="py-12 px-6 md:px-20 max-w-5xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-4">Sobre mí</h2>
+        <h1 className="text-4xl font-bold mb-4">Sobre mí</h1>
         <p className="text-lg text-[#c1c0c0] mb-10 max-w-3xl mx-auto">
           ¡Hola! Soy <span className="font-semibold text-white">Deiner Mateo Castro Useche</span>, desarrollador en formación y creador de ideas funcionales. Me enfoco en aprender constantemente y en aportar valor con tecnología.
         </p>
@@ -73,9 +75,9 @@ const SobreMi = () => {
         <div className="grid md:grid-cols-2 gap-10 text-left">
           <div>
             <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaMapMarkerAlt className="text-red-500" /> Origen
+              <FaMapMarkerAlt className="text-red-500" /> Ubicación
             </h3>
-            <p>Bogotá, Colombia. Orgullosamente colombiano y soñador global.</p>
+            <p>Cundinamarca, Colombia · Disponible remoto o híbrido.</p>
           </div>
 
           <div>
@@ -159,7 +161,7 @@ const SobreMi = () => {
               castromateo2004@gmail.com
             </p>
             <a
-              href="mailto:castromateo0204@gmail.com"
+              href="mailto:castromateo2004@gmail.com"
               className="inline-block bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
             >
               ¡Mándame un correo!

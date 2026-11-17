@@ -1,14 +1,17 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const ContactSection = () => {
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpwdewja";
   const [estado, setEstado] = useState("idle");
+  const [mensajeError, setMensajeError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setEstado("sending");
+    setMensajeError("");
 
-    const formData = new FormData(e.target);
+    const formData = new FormData(form);
 
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
@@ -21,18 +24,23 @@ const ContactSection = () => {
 
       if (response.ok) {
         setEstado("success");
-        e.target.reset();
-      } else {
-        const data = await response.json();
-        alert(
-          `Error al enviar: ${
-            data.errors ? data.errors.map((err) => err.message).join(", ") : "Error desconocido"
-          }`
-        );
-        setEstado("error");
+        form.reset();
+        return;
       }
+
+      // Si la respuesta no es JSON se muestra un mensaje genérico
+      let detalle = "";
+      try {
+        const data = await response.json();
+        detalle = data.errors ? data.errors.map((err) => err.message).join(", ") : "";
+      } catch {
+        detalle = "";
+      }
+      setMensajeError(detalle || "No pudimos enviar tu mensaje. Inténtalo de nuevo más tarde.");
+      setEstado("error");
     } catch (err) {
-      console.error("Error:", err);
+      if (import.meta.env.DEV) console.error("Error al enviar el formulario:", err);
+      setMensajeError("No hay conexión o el servicio no respondió. Escríbeme directo a castromateo2004@gmail.com.");
       setEstado("error");
     }
   };
@@ -40,7 +48,7 @@ const ContactSection = () => {
   return (
     <section className="min-h-screen bg-gradient-to-br  py-20 px-6 md:px-32 text-white">
       <div className="max-w-4xl mx-auto text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">¿Hablamos? 📬</h2>
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">¿Hablamos? 📬</h1>
         <p className="text-gray-300">
           Si tienes un proyecto, idea o simplemente deseas saludar, no dudes en enviarme un mensaje.
         </p>
@@ -113,6 +121,17 @@ const ContactSection = () => {
             ? "Error al enviar"
             : "Enviar mensaje"}
         </button>
+
+        {estado === "success" && (
+          <p role="status" className="text-green-400 text-center">
+            ¡Mensaje enviado con éxito! Te responderé pronto.
+          </p>
+        )}
+        {estado === "error" && (
+          <p role="alert" className="text-red-400 text-center">
+            {mensajeError}
+          </p>
+        )}
       </form>
 
       <div className="mt-12 text-center text-gray-400">

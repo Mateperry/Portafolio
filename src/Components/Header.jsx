@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 /*Importamos los iconos que vamos a utilizar para mas adelante*/
 /*Aqui importamos el icono de Github y uno de un hoja pra poder usarlos */
 import { FaGithub, FaFileAlt } from "react-icons/fa";
@@ -8,6 +8,16 @@ import { NavLink } from "react-router-dom";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Cierra el menú móvil con la tecla Escape
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   const navItems = [
     { to: "/", label: "Inicio" },
@@ -31,15 +41,18 @@ const Header = () => {
         <div className="flex items-center gap-2">
           <span className="text-purple-500 text-3xl">⚡</span>
           <div className="leading-tight">
-            <h1 className="text-white font-bold text-xl">Mateo Castro</h1>
-            <p className="text-gray-400 text-xs">Desarrollador de software</p>
+            <p className="text-white font-bold text-xl">Mateo Castro</p>
+            <p className="text-gray-400 text-xs">Desarrollador Full Stack</p>
           </div>
         </div>
 
         {/* Botón menú móvil */}
         <button
+          type="button"
           onClick={() => setMenuOpen(true)}
-          className="md:hidden text-2xl focus:outline-none"
+          aria-label="Abrir menú"
+          aria-expanded={menuOpen}
+          className="md:hidden text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 rounded"
         >
           <FiMenu />
         </button>
@@ -92,7 +105,9 @@ const Header = () => {
 
           <div className="md:hidden fixed top-0 left-0 w-64 h-full bg-[#0d0b1f] z-50 p-6 space-y-6 transition-all duration-300 shadow-lg">
             <button
+              type="button"
               onClick={() => setMenuOpen(false)}
+              aria-label="Cerrar menú"
               className="text-white text-2xl absolute top-4 right-4"
             >
               <FiX />

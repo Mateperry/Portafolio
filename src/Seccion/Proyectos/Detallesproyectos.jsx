@@ -10,7 +10,7 @@ import {
   SiExpress,
   SiMongodb,
 } from "react-icons/si";
-import { useState, useEffect } from "react";
+import NotFound from "../NotFound";
 
 import img1 from "../../Images/pcpeliculas.png";
 import img2 from "../../Images/pcdeports.png";
@@ -98,29 +98,12 @@ const ProyectoIndividual = () => {
   const { id } = useParams();
   const proyecto = proyectos.find((p) => p.id === id);
   const otrosProyectos = proyectos.filter((p) => p.id !== id);
-  const [mostrarVideo, setMostrarVideo] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setMostrarVideo(false);
-  }, [id]);
-
-  if (!proyecto)
-    return <div className="text-center py-20 text-white">Proyecto no encontrado.</div>;
-
-  const getYoutubeId = (url) => {
-    const match = url.match(/(?:youtube\.com.*(?:\?|&)v=|youtu\.be\/)([^&]+)/);
-    return match ? match[1] : null;
-  };
-
-  const youtubeId = proyecto.video ? getYoutubeId(proyecto.video) : null;
-  const thumbnail = youtubeId
-    ? `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`
-    : null;
+  if (!proyecto) return <NotFound />;
 
   return (
     <section className="text-white py-20 px-6 md:px-20">
-      <h2 className="text-4xl font-bold mb-4">{proyecto.titulo}</h2>
+      <h1 className="text-4xl font-bold mb-4">{proyecto.titulo}</h1>
       <img
         src={proyecto.imagenPrincipal}
         alt={proyecto.titulo}

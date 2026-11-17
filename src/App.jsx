@@ -10,6 +10,7 @@ import Proyectos from "./Seccion/Proyectos/Proyectos";
 import ProyectoIndividual from "./Seccion/Proyectos/Detallesproyectos";
 import ContactSection from "./Seccion/Contacto/Contacto";
 import Creando from "./Seccion/Creando";
+import NotFound from "./Seccion/NotFound";
 
 // Importa los modales si los tienes
 import PrivacyPolicyModal from "./Components/PrivacyPolicyModal";
@@ -35,6 +36,7 @@ function App() {
           <Route path="/proyecto/:id" element={<ProyectoIndividual />} />
           <Route path="/contacto" element={<ContactSection />} />
           <Route path="/creando" element={<Creando />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

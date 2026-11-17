@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 const SobreMiInicio = () => {
   return (
@@ -28,22 +27,25 @@ const SobreMiInicio = () => {
         <div className="w-full lg:w-1/3 bg-neutral-800 p-6 rounded-xl shadow-lg mt-5">
           <h3 className="text-2xl font-bold text-center mb-6">Contacto</h3>
           <p className="text-sm text-center text-gray-300">
-            <strong>Nombre:</strong> Deiner Mateo Castro Useche (Edad: 20)<br />
-            <strong>Ciudad de residencia:</strong> Mosquera, Cundinamarca (Código postal: 250040)<br />
+            <strong>Nombre:</strong> Mateo Castro Useche<br />
+            <strong>Ubicación:</strong> Cundinamarca, Colombia · Disponible remoto o híbrido<br />
             <strong>Correo electrónico:</strong><br />
             castromateo2004@gmail.com
           </p>
 
           <div className="mt-6 flex justify-center gap-4">
             <a className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:opacity-90 transition"
-            href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view">
+            href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view"
+            target="_blank"
+            rel="noopener noreferrer">
               CV
             </a>
-          <Link to="/sobremi">
-             <button className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:opacity-90 transition">
-                Saber más de mí
-             </button>
-          </Link>
+            <Link
+              to="/sobremi"
+              className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:opacity-90 transition"
+            >
+              Saber más de mí
+            </Link>
           </div>
         </div>
       </div>
