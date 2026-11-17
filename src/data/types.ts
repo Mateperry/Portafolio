@@ -37,6 +37,8 @@ export interface Profile {
   fullName: string;
   headline: string;
   summary: string;
+  /** Párrafos de presentación (Inicio muestra los dos primeros). */
+  about: string[];
   location: string;
   email: string;
   photo: string;

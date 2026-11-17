@@ -83,7 +83,7 @@ const ProjectDetailPage = () => {
 
       <div>
         <h2 className="text-3xl font-bold mb-6 text-center">Otros proyectos</h2>
-        <ProjectList projects={otherProjects} compact />
+        <ProjectList projects={otherProjects} />
       </div>
     </section>
   );

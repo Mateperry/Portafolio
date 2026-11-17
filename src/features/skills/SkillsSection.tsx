@@ -1,82 +1,58 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import { LEVEL_LABELS, technologies } from "../../data/technologies";
-import { profile } from "../../data/profile";
-import { cn } from "../../lib/cn";
-import type { TechLevel, Technology } from "../../data/types";
+import Badge, { type BadgeTone } from "../../components/ui/Badge";
+import Card from "../../components/ui/Card";
+import Reveal from "../../components/ui/Reveal";
+import Section from "../../components/ui/Section";
+import { CATEGORY_LABELS, LEVEL_LABELS, technologies } from "../../data/technologies";
+import type { TechCategory, TechLevel } from "../../data/types";
 
-const skills = technologies.filter((tech) => tech.description);
-
-const LevelBadge = ({ level, className }: { level: TechLevel; className?: string }) => (
-  <span
-    className={cn(
-      "inline-block px-2 py-0.5 text-xs font-semibold rounded-full text-black",
-      level === "learning" ? "bg-yellow-500" : "bg-green-500",
-      className,
-    )}
-  >
-    {LEVEL_LABELS[level]}
-  </span>
-);
-
-const SkillHeader = ({ tech, titleClass, authorClass }: { tech: Technology; titleClass: string; authorClass: string }) => {
-  const Icon = tech.icon;
-  return (
-    <div className="flex items-center gap-3">
-      <Icon className="text-gray-200 text-3xl" aria-hidden="true" />
-      <div>
-        <h3 className={titleClass}>{tech.label}</h3>
-        <p className={authorClass}>@{profile.name}</p>
-      </div>
-    </div>
-  );
+const CATEGORY_ORDER: TechCategory[] = ["frontend", "backend", "database", "tools"];
+const LEVEL_TONES: Record<TechLevel, BadgeTone> = {
+  daily: "success",
+  projects: "accent",
+  learning: "neutral",
 };
 
+/** Stack agrupado por capas con el nivel de cada tecnología. */
 const SkillsSection = () => {
   return (
-    <section className="w-full px-4 py-16 text-white">
-      <h2 className="text-3xl font-bold text-center mb-10">Lenguajes y Tecnologías</h2>
-
-      {/* Slider para móviles */}
-      <div className="block md:hidden">
-        <Swiper spaceBetween={16} slidesPerView={1} pagination={false}>
-          {skills.map((tech) => (
-            <SwiperSlide key={tech.key}>
-              <div className="bg-neutral-800 rounded-xl shadow-md w-11/12 mx-auto h-48 px-4 py-4 flex flex-col justify-between">
-                <SkillHeader
-                  tech={tech}
-                  titleClass="text-base font-semibold"
-                  authorClass="text-xs text-gray-400"
-                />
-                <p className="text-gray-300 text-sm mt-2">{tech.description}</p>
-                <LevelBadge level={tech.level} className="mt-2 self-start" />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+    <Section
+      id="stack"
+      eyebrow="Stack"
+      title="Tecnologías por capa"
+      subtitle="Lo que uso en proyectos y lo que estoy aprendiendo ahora."
+    >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {CATEGORY_ORDER.map((category) => {
+          const items = technologies.filter((tech) => tech.category === category);
+          if (items.length === 0) return null;
+          return (
+            <Reveal key={category}>
+              <Card className="h-full p-5">
+                <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
+                  {CATEGORY_LABELS[category]}
+                </h3>
+                <ul className="space-y-3">
+                  {items.map((tech) => {
+                    const Icon = tech.icon;
+                    return (
+                      <li key={tech.key} className="flex items-center justify-between gap-3">
+                        <span className="flex items-center gap-2 text-sm text-ink">
+                          <Icon aria-hidden="true" className="h-4 w-4 text-ink-muted" />
+                          {tech.label}
+                        </span>
+                        <Badge tone={LEVEL_TONES[tech.level]} className="shrink-0">
+                          {LEVEL_LABELS[tech.level]}
+                        </Badge>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Card>
+            </Reveal>
+          );
+        })}
       </div>
-
-      {/* Grid para pantallas grandes */}
-      <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {skills.map((tech) => (
-          <div
-            key={tech.key}
-            className="bg-neutral-800 rounded-xl p-5 shadow-md hover:scale-105 transition-all duration-300"
-          >
-            <div className="mb-4">
-              <SkillHeader
-                tech={tech}
-                titleClass="text-lg font-semibold"
-                authorClass="text-sm text-gray-400"
-              />
-            </div>
-            <p className="text-gray-300 text-sm">{tech.description}</p>
-            <LevelBadge level={tech.level} className="mt-3" />
-          </div>
-        ))}
-      </div>
-    </section>
+    </Section>
   );
 };
 

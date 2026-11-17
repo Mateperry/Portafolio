@@ -1,13 +1,18 @@
+import Reveal from "../../components/ui/Reveal";
 import type { Project } from "../../data/types";
 import ProjectCard from "./ProjectCard";
 
-const ProjectList = ({ projects, compact = false }: { projects: Project[]; compact?: boolean }) => {
+const ProjectList = ({ projects }: { projects: Project[] }) => {
   return (
-    <div className="grid md:grid-cols-3 gap-10">
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} compact={compact} />
+        <li key={project.slug}>
+          <Reveal className="h-full">
+            <ProjectCard project={project} />
+          </Reveal>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
 

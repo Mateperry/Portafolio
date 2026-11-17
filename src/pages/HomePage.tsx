@@ -1,5 +1,5 @@
-import Tilt from "react-parallax-tilt";
-import Typewriter from "typewriter-effect";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
 import { profile } from "../data/profile";
 import AboutPreview from "../features/about/AboutPreview";
 import FeaturedProjects from "../features/projects/FeaturedProjects";
@@ -8,64 +8,33 @@ import SkillsSection from "../features/skills/SkillsSection";
 const HomePage = () => {
   return (
     <>
-      <section id="inicio" className="w-full px-6 py-12 text-white">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-          <div className="flex flex-col md:block">
-            <div className="flex flex-row items-center gap-4 md:block mx-6 md:mx-20">
-              <div>
-                <h1 className="text-3xl font-bold">
-                  Hola! <span className="animate-wave inline-block">👋</span>
-                </h1>
-                <h2 className="text-2xl font-extrabold text-purple-500">
-                  Soy {profile.name}
-                </h2>
-              </div>
-
-              <Tilt>
-                <img
-                  src={profile.photo}
-                  alt={`Foto de ${profile.name}`}
-                  width={1024}
-                  height={1024}
-                  className="w-40 sm:w-28 rounded-2xl md:hidden"
-                />
-              </Tilt>
-            </div>
-
-            <div className="space-y-6 mt-2 mx-6 md:mx-20">
-              <h3 className="text-lg md:text-xl">{profile.headline}</h3>
-              <div className="text-base md:text-xl text-gray-300 h-3">
-                <Typewriter
-                  options={{
-                    strings: [
-                      "React y TypeScript",
-                      "Node.js y Express",
-                      "Supabase y PostgreSQL",
-                      "MySQL y MongoDB",
-                    ],
-                    autoStart: true,
-                    loop: true,
-                    deleteSpeed: 50,
-                  }}
-                />
-              </div>
-
-              <p className="text-gray-400 text-base leading-relaxed">{profile.summary}</p>
-            </div>
-          </div>
-
-          <div className="hidden md:flex justify-center">
-            <Tilt>
-              <img
-                src={profile.photo}
-                alt={`Foto de ${profile.name}`}
-                width={1024}
-                height={1024}
-                className="w-72 md:w-80 lg:w-96 rounded-3xl hover:scale-105 transition duration-300 ease-in-out"
-              />
-            </Tilt>
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-12 pt-12 sm:px-8 md:grid-cols-[1.2fr_1fr] md:pt-20">
+        <div>
+          <p className="glass mb-6 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs text-ink">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
+            Disponible para trabajar
+          </p>
+          <h1 className="text-5xl font-semibold tracking-tight text-ink sm:text-6xl">{profile.name}</h1>
+          <p className="mt-3 text-xl font-medium text-accent sm:text-2xl">{profile.headline}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">{profile.summary}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/proyectos">Ver proyectos</Button>
+            <Button to="/contacto" variant="secondary">
+              Contactarme
+            </Button>
           </div>
         </div>
+
+        <Card className="mx-auto w-full max-w-sm overflow-hidden p-2 md:max-w-none">
+          <img
+            src={profile.photo}
+            alt={`Foto de ${profile.name}`}
+            width={1024}
+            height={1024}
+            fetchPriority="high"
+            className="aspect-square w-full rounded-md object-cover"
+          />
+        </Card>
       </section>
 
       <SkillsSection />
