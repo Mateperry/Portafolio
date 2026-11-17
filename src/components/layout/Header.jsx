@@ -5,6 +5,7 @@ import { FaGithub, FaFileAlt } from "react-icons/fa";
 /* Importamos para el menú movil */
 import { FiMenu, FiX } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
+import { profile } from "../../data/profile";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -41,8 +42,8 @@ const Header = () => {
         <div className="flex items-center gap-2">
           <span className="text-purple-500 text-3xl">⚡</span>
           <div className="leading-tight">
-            <p className="text-white font-bold text-xl">Mateo Castro</p>
-            <p className="text-gray-400 text-xs">Desarrollador Full Stack</p>
+            <p className="text-white font-bold text-xl">{profile.name}</p>
+            <p className="text-gray-400 text-xs">{profile.headline}</p>
           </div>
         </div>
 
@@ -75,7 +76,7 @@ const Header = () => {
 
           {/* GitHub */}
           <a
-            href="https://github.com/Mateperry"
+            href={profile.links.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-white transition"
@@ -85,7 +86,7 @@ const Header = () => {
 
           {/* CV actualizado */}
           <a
-            href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view"
+            href={profile.links.cv}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-white transition"
@@ -131,7 +132,7 @@ const Header = () => {
 
               {/* GitHub móvil */}
               <a
-                href="https://github.com/Mateperry"
+                href={profile.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-white transition"
@@ -141,7 +142,7 @@ const Header = () => {
 
               {/* CV móvil */}
               <a
-                href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view"
+                href={profile.links.cv}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-white transition"

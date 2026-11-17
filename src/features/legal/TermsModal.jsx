@@ -1,6 +1,6 @@
-import Modal from './Modal';
+import Modal from "../../components/layout/Modal";
 
-const TermsAndConditionsModal = ({ isOpen, onClose }) => {
+const TermsModal = ({ isOpen, onClose }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Términos y Condiciones">
       <div className="prose max-w-none text-white">
@@ -25,4 +25,4 @@ const TermsAndConditionsModal = ({ isOpen, onClose }) => {
   );
 };
 
-export default TermsAndConditionsModal;
+export default TermsModal;

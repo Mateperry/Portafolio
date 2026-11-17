@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import img1 from "../Images/imagencreando.webp";
+import underConstructionImage from "../assets/images/imagencreando.webp";
 import { Link } from "react-router-dom";
 
 // Alias con mayúscula: el lint actual no reconoce el uso de motion.div en JSX
 const MotionDiv = motion.div;
 
-const Creando = () => {
+const UnderConstructionPage = () => {
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}
@@ -28,7 +28,7 @@ const Creando = () => {
 
       <div className="w-full max-w-md">
         <img
-          src={img1}
+          src={underConstructionImage}
           alt=""
           width={1024}
           height={1024}
@@ -40,4 +40,4 @@ const Creando = () => {
   );
 };
 
-export default Creando;
+export default UnderConstructionPage;

@@ -63,19 +63,7 @@ Hoy el proyecto no necesita variables. En la Fase 6 se agregan `RESEND_API_KEY`,
 
 ## Estructura de carpetas
 
-Actual:
-
-```text
-src/
- ├── App.jsx, main.jsx, index.css
- ├── Components/   # Header, Footer, Contact, modales, ScrollToTop
- ├── Seccion/      # Inicio, Proyectos, Sobremi, Contacto, Creando
- ├── Images/       # imágenes
- └── assets/
-public/            # archivos estáticos
-```
-
-Objetivo (Fase 3a, detalle en [AGENTS.md](AGENTS.md)):
+Organizada por features desde la Fase 3a (detalle en [AGENTS.md](AGENTS.md)):
 
 ```text
 src/

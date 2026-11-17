@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const NotFound = () => {
+const NotFoundPage = () => {
   return (
     <section className="text-white py-24 px-6 text-center min-h-[60vh] flex flex-col items-center justify-center">
       <h1 className="text-4xl md:text-5xl font-bold mb-4">Página no encontrada</h1>
@@ -17,4 +17,4 @@ const NotFound = () => {
   );
 };
 
-export default NotFound;
+export default NotFoundPage;

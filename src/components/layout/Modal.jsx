@@ -1,6 +1,3 @@
-// Modal.jsx
-import React from 'react';
-
 const Modal = ({ isOpen, onClose, title, children }) => {
   if (!isOpen) return null; // Si no está abierto, no renderiza nada
 

@@ -1,4 +1,4 @@
-import Modal from './Modal';
+import Modal from "../../components/layout/Modal";
 
 const PrivacyPolicyModal = ({ isOpen, onClose }) => {
   return (

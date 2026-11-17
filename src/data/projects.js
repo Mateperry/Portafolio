@@ -1,0 +1,101 @@
+import moviesImage from "../assets/images/pcpeliculas.webp";
+import sportsImage from "../assets/images/pcdeports.webp";
+import phoneComparatorImage from "../assets/images/pccomparador.webp";
+
+/**
+ * Fuente única de los proyectos.
+ * stack: keys de src/data/technologies.js.
+ * kind: "fullstack" | "frontend".
+ */
+export const projects = [
+  {
+    slug: "peliculas",
+    title: "Página de películas",
+    summary:
+      "Esta página consume la API de The Movie DB para mostrar su catálogo completo de películas. Incluye navegación por secciones temáticas y un motor de búsqueda para acceder rápidamente al contenido deseado.",
+    description: [
+      "Esta aplicación fue desarrollada con el objetivo de practicar y perfeccionar el consumo de APIs externas utilizando React.js. Se conecta con la API de The Movie DB para mostrar un catálogo dinámico y actualizado de películas, permitiendo al usuario navegar entre categorías, buscar títulos específicos y explorar información detallada de cada película.",
+      "La estructura del proyecto está completamente modularizada usando componentes reutilizables como tarjetas de películas, botones, encabezados y formularios. Se utilizó Tailwind CSS para aplicar un diseño moderno, elegante y totalmente responsivo, optimizado tanto para dispositivos móviles como de escritorio.",
+      "Incluye una barra de navegación adaptable, un footer con secciones informativas como términos y condiciones, política de privacidad, y un formulario de contacto funcional. El sistema de navegación está implementado con React Router, permitiendo transiciones fluidas entre vistas sin recargar la página.",
+      "Este proyecto demuestra la integración de tecnologías modernas como React y Tailwind CSS, y aplica buenas prácticas de desarrollo front-end como separación de lógica, código limpio y reutilización eficiente de componentes.",
+    ],
+    highlights: [
+      "Consumo de API con manejo de estados y errores.",
+      "Búsqueda dinámica de películas.",
+      "Renderizado de tarjetas de películas con datos en tiempo real.",
+      "Paginación automática.",
+      "Diseño Mobile First y accesibilidad básica.",
+    ],
+    stack: ["react", "javascript", "tailwind", "html", "css"],
+    kind: "frontend",
+    image: moviesImage,
+    demoUrl: "https://peliculas-ashy.vercel.app",
+    repoUrl: "https://github.com/Mateperry/Peliculas",
+    videoUrl: "https://www.youtube.com/watch?v=vragRLCSECA",
+    docsUrl: "https://github.com/Mateperry/Peliculas#readme",
+    featured: true,
+  },
+  {
+    slug: "deportes",
+    title: "Página de Deportes",
+    summary:
+      "En la Página Deportes, puedes encontrar historia de deportes como fútbol, baloncesto o F1. Se consumen datos de la API-FOOTBALL.",
+    description: [
+      "Esta aplicación web fue desarrollada para centralizar información sobre diversos deportes, ofreciendo una experiencia informativa e interactiva. Se conecta con una API especializada (API-FOOTBALL) que provee datos en tiempo real y estadísticas históricas de disciplinas como fútbol, baloncesto y Fórmula 1.",
+      "El propósito principal de este proyecto es consolidar habilidades en el consumo de APIs REST con React y presentar los datos de manera organizada y atractiva utilizando Tailwind CSS. La interfaz está diseñada para adaptarse a todo tipo de dispositivos, aplicando principios Mobile First y diseño modular.",
+      "Los datos se visualizan mediante tablas, tarjetas y secciones de navegación que facilitan al usuario consultar información por categoría o evento deportivo. La aplicación está estructurada con componentes reutilizables para mantener la escalabilidad del código.",
+      "Este proyecto evidencia el uso eficiente de React y Tailwind CSS, así como buenas prácticas en el consumo de servicios externos y presentación visual de datos.",
+    ],
+    highlights: [
+      "Integración con API externa para obtener datos deportivos en tiempo real.",
+      "Interfaz modular y organizada con componentes reutilizables.",
+      "Diseño responsivo y enfocado en usabilidad.",
+      "Navegación fluida entre secciones usando React Router.",
+    ],
+    stack: ["react", "javascript", "tailwind", "html", "css"],
+    kind: "frontend",
+    image: sportsImage,
+    demoUrl: "https://deports-amrm.vercel.app",
+    repoUrl: "https://github.com/Mateperry/deports",
+    featured: true,
+  },
+  {
+    slug: "comparador-moviles",
+    title: "Página para comparar móviles",
+    summary:
+      "Un comparador de móviles creado en React y Node.js. Este es un proyecto en el cual se utiliza base de datos en MySQL y un backend en Node.",
+    description: [
+      "Este proyecto permite comparar las especificaciones técnicas de distintos modelos de teléfonos móviles, con el objetivo de ayudar a los usuarios a tomar decisiones informadas antes de realizar una compra. La aplicación está desarrollada con React para el frontend, y utiliza una base de datos propia consultada mediante Node.js y MySQL en el backend.",
+      "Se ha implementado una arquitectura cliente-servidor que separa completamente la lógica de presentación del acceso a datos, lo que permite escalar y mantener el proyecto con mayor facilidad. Tailwind CSS fue utilizado para diseñar una interfaz clara, limpia y adaptable a móviles y pantallas de escritorio.",
+      "El usuario puede seleccionar hasta 4 modelos diferentes y visualizar sus especificaciones técnicas lado a lado, facilitando una comparación directa de aspectos como batería, pantalla, cámara, almacenamiento, etc.",
+      "Este proyecto demuestra integración full-stack utilizando tecnologías modernas, manejo de datos en tiempo real y diseño centrado en la experiencia del usuario.",
+    ],
+    highlights: [
+      "Comparación múltiple de modelos de móviles.",
+      "Interfaz dinámica y responsiva.",
+      "Backend con API REST construida en Node.js y consultas SQL con MySQL.",
+      "Filtrado y selección de modelos desde una base de datos organizada.",
+      "Modularización de componentes para visualización y consulta.",
+    ],
+    stack: ["react", "javascript", "tailwind", "mysql", "node", "html", "css"],
+    kind: "fullstack",
+    image: phoneComparatorImage,
+    demoUrl: "https://front-cel.vercel.app",
+    repoUrl: "https://github.com/Mateperry/Front-cel",
+    featured: true,
+  },
+];
+
+/** URLs viejas (con mayúsculas) que deben seguir funcionando. */
+export const LEGACY_SLUGS = {
+  Deportes: "deportes",
+  Comparadormovil: "comparador-moviles",
+};
+
+export function getProjectBySlug(slug) {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getFeaturedProjects() {
+  return projects.filter((project) => project.featured);
+}

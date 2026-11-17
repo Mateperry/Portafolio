@@ -1,4 +1,4 @@
-import React from "react";
+
 import {
   FaMapMarkerAlt,
   FaCode,
@@ -24,15 +24,15 @@ import {
   SiNodedotjs,
   SiMongodb,
 } from "react-icons/si";
-import img1 from "../../Images/fondosobremi.webp"
-import img2 from "../../Images/Mateo.avif"
-const SobreMi = () => {
+import backgroundImage from "../assets/images/fondosobremi.webp";
+import { profile } from "../data/profile";
+const AboutPage = () => {
   return (
     <section className=" text-[#c1c0c0]">
       {/* Fondo superior */}
       <div className="relative bg-gradient-to-b from-[#111827] to-[#1f2937] h-[500px] flex items-center justify-center">
         <img
-          src={img1}
+          src={backgroundImage}
           alt=""
           width={1600}
           height={900}
@@ -41,7 +41,7 @@ const SobreMi = () => {
         <div className="relative z-10 text-center">
           <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
             <img
-              src={img2}
+              src={profile.photo}
               alt="Foto de Mateo Castro"
               width={1024}
               height={1024}
@@ -50,7 +50,7 @@ const SobreMi = () => {
           </div>
           <div className="mt-4 flex justify-center gap-4">
             <a
-              href="https://drive.google.com/file/d/1tXaFm_hypzpdSgO2e_MatFUv_0J2a2bd/view"
+              href={profile.links.cv}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white text-black font-medium px-4 py-1 rounded hover:bg-gray-200 transition"
@@ -58,7 +58,7 @@ const SobreMi = () => {
               CV
             </a>
             <a
-              href="https://github.com/Mateperry"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-black text-white font-medium px-4 py-1 rounded hover:bg-gray-800 transition"
@@ -162,10 +162,10 @@ const SobreMi = () => {
               <FaEnvelope className="text-purple-600" /> Contacto
             </h3>
             <p className="text-white font-semibold mb-2">
-              castromateo2004@gmail.com
+              {profile.email}
             </p>
             <a
-              href="mailto:castromateo2004@gmail.com"
+              href={`mailto:${profile.email}`}
               className="inline-block bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
             >
               ¡Mándame un correo!
@@ -177,6 +177,6 @@ const SobreMi = () => {
   );
 };
 
-export default SobreMi;
+export default AboutPage;
 
 
