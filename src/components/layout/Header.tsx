@@ -1,157 +1,165 @@
-import { useEffect, useState } from "react";
-/*Importamos los iconos que vamos a utilizar para mas adelante*/
-/*Aqui importamos el icono de Github y uno de un hoja pra poder usarlos */
-import { FaGithub, FaFileAlt } from "react-icons/fa";
-/* Importamos para el menú movil */
+import { useEffect, useRef, useState } from "react";
+import { FaGithub } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { profile } from "../../data/profile";
+import { cn } from "../../lib/cn";
+import Button from "../ui/Button";
+import ThemeToggle from "../ui/ThemeToggle";
+import { NAV_ITEMS } from "./navItems";
+
+const SCROLL_THRESHOLD = 16;
+const MOBILE_MENU_ID = "menu-movil";
+const FOCUSABLE = 'a[href], button:not([disabled])';
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    "rounded-full px-3 py-1.5 text-sm transition-colors",
+    isActive ? "bg-accent-soft text-ink font-medium" : "text-ink-muted hover:text-ink hover:bg-accent-soft/60",
+  );
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
 
-  // Cierra el menú móvil con la tecla Escape
+  // La barra gana opacidad al bajar un poco
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Cierra el menú al navegar
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // Menú móvil: Escape, clic fuera y foco atrapado
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    const panel = panelRef.current;
+    const items = () => [
+      toggleRef.current,
+      ...Array.from(panel?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []),
+    ].filter((item): item is HTMLElement => Boolean(item));
+    items()[1]?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusables = items();
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [menuOpen]);
 
-  const navItems = [
-    { to: "/", label: "Inicio" },
-    { to: "/sobremi", label: "Sobre mí" },
-    { to: "/proyectos", label: "Proyectos" },
-    { to: "/contacto", label: "Contacto" },
-  ];
-
   return (
-  /*El header tiene los siguientes estilos puestos 
-    Un bg-transparente: Tiene el fondo en este caso transparente
-    text-white: Aqui ponemos lo que en este caso seria el color del texto en blanco 
-    shadow-md: ponemos una sombra mediana para este header 
-    sticky: Una posición en la cual siempre sera visible manteniendo sus estilos   
-    top-0: Aqui dice que no va a tener ninguna altitud diferente, por lo cual nos permite que este al principio 
-    z-50: Esta seria la capa que va a tener para poder decir en que punto esta, en este caso estaria por encima de todo
-    */
-    <header className="bg-transparent text-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <span className="text-purple-500 text-3xl">⚡</span>
-          <div className="leading-tight">
-            <p className="text-white font-bold text-xl">{profile.name}</p>
-            <p className="text-gray-400 text-xs">{profile.headline}</p>
-          </div>
-        </div>
+    <header ref={headerRef} className="sticky top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <div
+        className={cn(
+          "glass mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full py-1.5 pl-2 pr-1.5 transition-shadow duration-300",
+          scrolled && "glass-strong",
+        )}
+      >
+        <NavLink to="/" className="flex items-center gap-2 rounded-full pr-2" aria-label={`${profile.name}, ir al inicio`}>
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-mono text-sm font-semibold text-accent-ink"
+          >
+            MC
+          </span>
+          <span className="hidden text-sm font-semibold text-ink sm:inline">{profile.name}</span>
+        </NavLink>
 
-        {/* Botón menú móvil */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Abrir menú"
-          aria-expanded={menuOpen}
-          className="md:hidden text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 rounded"
-        >
-          <FiMenu />
-        </button>
-
-        {/* Navegación escritorio */}
-        <nav className="hidden md:flex space-x-6 items-center text-sm md:text-base">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `flex items-center gap-1 transition ${
-                  isActive ? "text-purple-400 font-semibold" : "hover:text-purple-400"
-                }`
-              }
-            >
+        <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.to} to={item.to} end={item.to === "/"} className={navLinkClass}>
               {item.label}
             </NavLink>
           ))}
+        </nav>
 
-          {/* GitHub */}
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
           <a
             href={profile.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-white transition"
+            aria-label="GitHub de Mateo Castro (se abre en otra pestaña)"
+            className="hidden h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent-soft sm:inline-flex"
           >
-            <FaGithub /> GitHub
+            <FaGithub aria-hidden="true" className="h-[18px] w-[18px]" />
           </a>
-
-          {/* CV actualizado */}
-          <a
-            href={profile.links.cv}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-white transition"
+          <Button href={profile.links.cv} target="_blank" rel="noopener noreferrer" size="sm" className="hidden sm:inline-flex">
+            CV
+          </Button>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuOpen}
+            aria-controls={MOBILE_MENU_ID}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent-soft md:hidden"
           >
-            <FaFileAlt /> CV
-          </a>
-        </nav>
+            {menuOpen ? <FiX aria-hidden="true" className="h-5 w-5" /> : <FiMenu aria-hidden="true" className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Overlay y Sidebar para móviles */}
       {menuOpen && (
-        <>
-          <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-40"
-            onClick={() => setMenuOpen(false)}
-          ></div>
-
-          <div className="md:hidden fixed top-0 left-0 w-64 h-full bg-[#0d0b1f] z-50 p-6 space-y-6 transition-all duration-300 shadow-lg">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Cerrar menú"
-              className="text-white text-2xl absolute top-4 right-4"
-            >
-              <FiX />
-            </button>
-
-            <div className="flex flex-col gap-5 mt-10">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `block transition ${
-                      isActive ? "text-purple-400 font-semibold" : "hover:text-purple-400"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-
-              {/* GitHub móvil */}
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-white transition"
+        <div
+          ref={panelRef}
+          id={MOBILE_MENU_ID}
+          className="glass-strong mx-auto mt-2 max-w-5xl rounded-lg p-3 md:hidden"
+        >
+          <nav aria-label="Principal móvil" className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => cn(navLinkClass({ isActive }), "px-4 py-2.5 text-base")}
               >
-                <FaGithub /> GitHub
-              </a>
-
-              {/* CV móvil */}
-              <a
-                href={profile.links.cv}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-white transition"
-              >
-                <FaFileAlt /> CV
-              </a>
-            </div>
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="mt-3 flex gap-2 border-t border-line pt-3">
+            <Button href={profile.links.cv} target="_blank" rel="noopener noreferrer" size="sm" className="flex-1">
+              Ver CV
+            </Button>
+            <Button href={profile.links.github} target="_blank" rel="noopener noreferrer" size="sm" variant="secondary" className="flex-1">
+              <FaGithub aria-hidden="true" /> GitHub
+            </Button>
           </div>
-        </>
+        </div>
       )}
     </header>
   );

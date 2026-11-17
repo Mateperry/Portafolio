@@ -1,21 +1,32 @@
-import Modal from "../../components/layout/Modal";
+import Modal from "../../components/ui/Modal";
+import { profile } from "../../data/profile";
+import { LegalSection, LegalUpdated } from "./LegalContent";
 
-const PrivacyPolicyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+interface LegalModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const PrivacyPolicyModal = ({ isOpen, onClose }: LegalModalProps) => {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Política de Privacidad">
-      <div className="prose max-w-none text-white">
-        <p>
+    <Modal isOpen={isOpen} onClose={onClose} title="Política de privacidad">
+      <div className="space-y-4">
+        <p className="text-sm leading-relaxed text-ink-muted">
           Este portafolio personal solo recopila los datos que tú envías en el formulario de contacto.
         </p>
-        <h3>Información que recopilo</h3>
-        <p>Tu nombre, tu correo electrónico y el mensaje que escribas en el formulario de contacto.</p>
-        <h3>Uso de la información</h3>
-        <p>Uso esos datos únicamente para responder tu mensaje. No los vendo, alquilo ni comparto con fines comerciales.</p>
-        <h3>Servicios de terceros</h3>
-        <p>El envío del formulario lo procesa un proveedor de correo electrónico, que solo usa los datos para entregarme el mensaje.</p>
-        <h3>Tus derechos</h3>
-        <p>Puedes pedirme que borre tus mensajes escribiéndome a castromateo2004@gmail.com.</p>
-        <p className="text-sm text-gray-400 mt-4">Última actualización: 17 de noviembre de 2026</p>
+        <LegalSection title="Información que recopilo">
+          Tu nombre, tu correo electrónico y el mensaje que escribas en el formulario de contacto.
+        </LegalSection>
+        <LegalSection title="Uso de la información">
+          Uso esos datos únicamente para responder tu mensaje. No los vendo, alquilo ni comparto con fines comerciales.
+        </LegalSection>
+        <LegalSection title="Servicios de terceros">
+          El envío del formulario lo procesa un proveedor de correo electrónico, que solo usa los datos para entregarme el mensaje.
+        </LegalSection>
+        <LegalSection title="Tus derechos">
+          Puedes pedirme que borre tus mensajes escribiéndome a {profile.email}.
+        </LegalSection>
+        <LegalUpdated date="17 de noviembre de 2026" />
       </div>
     </Modal>
   );
