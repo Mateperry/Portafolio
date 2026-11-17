@@ -1,7 +1,16 @@
 import type { Project } from "./types";
 import moviesImage from "../assets/images/pcpeliculas.webp";
+import movies640 from "../assets/images/pcpeliculas-640.webp";
+import movies1280 from "../assets/images/pcpeliculas-1280.webp";
 import sportsImage from "../assets/images/pcdeports.webp";
+import sports640 from "../assets/images/pcdeports-640.webp";
+import sports1280 from "../assets/images/pcdeports-1280.webp";
 import phoneComparatorImage from "../assets/images/pccomparador.webp";
+import phoneComparator640 from "../assets/images/pccomparador-640.webp";
+import phoneComparator1280 from "../assets/images/pccomparador-1280.webp";
+
+/** srcset de las tres versiones generadas con npm run images:optimize -- --widths=640,1280 */
+const srcSet = (small: string, medium: string, large: string) => `${small} 640w, ${medium} 1280w, ${large} 1600w`;
 
 /**
  * Fuente única de los proyectos.
@@ -82,6 +91,7 @@ export const projects: Project[] = [
     stack: ["react", "javascript", "tailwind", "html", "css"],
     kind: "frontend",
     image: moviesImage,
+    imageSrcSet: srcSet(movies640, movies1280, moviesImage),
     demoUrl: "https://peliculas-ashy.vercel.app",
     repoUrl: "https://github.com/Mateperry/Peliculas",
     videoUrl: "https://www.youtube.com/watch?v=vragRLCSECA",
@@ -110,6 +120,7 @@ export const projects: Project[] = [
     stack: ["react", "javascript", "tailwind", "html", "css"],
     kind: "frontend",
     image: sportsImage,
+    imageSrcSet: srcSet(sports640, sports1280, sportsImage),
     demoUrl: "https://deports-amrm.vercel.app",
     repoUrl: "https://github.com/Mateperry/deports",
     architecture: ["React + React Router (Vercel)", "API-FOOTBALL"],
@@ -136,6 +147,7 @@ export const projects: Project[] = [
     stack: ["react", "javascript", "tailwind", "mysql", "node", "html", "css"],
     kind: "fullstack",
     image: phoneComparatorImage,
+    imageSrcSet: srcSet(phoneComparator640, phoneComparator1280, phoneComparatorImage),
     demoUrl: "https://front-cel.vercel.app",
     repoUrl: "https://github.com/Mateperry/Front-cel",
     architecture: ["React (Vercel)", "API REST en Node.js", "MySQL"],

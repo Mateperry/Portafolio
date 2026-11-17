@@ -53,7 +53,7 @@ const ProjectsPage = () => {
       </div>
 
       {visible.length > 0 ? (
-        <ProjectList projects={visible} />
+        <ProjectList projects={visible} headingLevel="h2" />
       ) : (
         <p role="status" className="rounded-md border border-dashed border-line p-8 text-center text-ink-muted">
           Todavía no hay proyectos de este tipo.

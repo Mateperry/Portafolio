@@ -98,3 +98,11 @@
     --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
   }
 }
+
+
+/* En pantallas pequeñas el desenfoque cuesta más GPU: se reduce sin perder el efecto */
+@media (max-width: 639px) {
+  :root {
+    --glass-blur: 12px;
+  }
+}

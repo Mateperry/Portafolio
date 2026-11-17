@@ -145,6 +145,10 @@ Los PR usan la plantilla [.github/pull_request_template.md](.github/pull_request
 
 El dominio público está en `src/data/site.ts` (`SITE_URL`). Si cambia, actualízalo también en `index.html` (canonical, Open Graph y JSON-LD) y en `public/robots.txt`, y corre `npm run sitemap`. Cada página define su título y descripción con el componente `PageMeta`.
 
+## Medición
+
+`@vercel/analytics` (visitas) y `@vercel/speed-insights` (Core Web Vitals reales) están en `src/app/App.tsx`. No usan cookies. Para que registren datos hay que activarlos en Vercel → *Project → Analytics* y *Speed Insights*. En local sus scripts dan 404 en la consola; es normal, solo existen en Vercel.
+
 ## Despliegue en Vercel
 
 - *Project → Settings → Git*: *Production Branch* = `main`.

@@ -43,6 +43,8 @@ const AboutPage = () => {
           <Card className="mx-auto w-full max-w-[280px] overflow-hidden p-2">
             <img
               src={profile.photo}
+              srcSet={profile.photoSrcSet}
+              sizes="280px"
               alt={`Foto de ${profile.name}`}
               width={1024}
               height={1024}

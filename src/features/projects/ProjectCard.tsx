@@ -10,7 +10,8 @@ import TechBadge from "./TechBadge";
 const MAX_CHIPS = 5;
 
 /** Tarjeta de vidrio de un proyecto: imagen, tipo, título, resumen, stack y enlaces. */
-const ProjectCard = ({ project }: { project: Project }) => {
+/** headingLevel: h2 cuando la tarjeta está justo bajo el h1 de la página, h3 dentro de una sección. */
+const ProjectCard = ({ project, headingLevel: Heading = "h3" }: { project: Project; headingLevel?: "h2" | "h3" }) => {
   const visibleStack = project.stack.slice(0, MAX_CHIPS);
   const hiddenCount = project.stack.length - visibleStack.length;
 
@@ -20,6 +21,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
         {project.image ? (
           <img
             src={project.image}
+            srcSet={project.imageSrcSet}
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
             alt={`Captura de ${project.title}`}
             width={1600}
             height={975}
@@ -38,7 +41,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         <Badge tone={KIND_TONES[project.kind]} className="self-start">
           {KIND_LABELS[project.kind]}
         </Badge>
-        <h3 className="text-lg font-semibold text-ink">{project.title}</h3>
+        <Heading className="text-lg font-semibold text-ink">{project.title}</Heading>
         <p className="line-clamp-3 text-sm text-ink-muted">{project.summary}</p>
 
         <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías">

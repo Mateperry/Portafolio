@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { BrowserRouter } from "react-router-dom";
 import ErrorBoundary from "../components/layout/ErrorBoundary";
 import FooterWithModals from "../components/layout/FooterWithModals";
@@ -20,6 +22,10 @@ function App() {
       </main>
 
       <FooterWithModals />
+
+      {/* Visitas y Core Web Vitals reales, sin cookies. Se activan en Vercel → Analytics / Speed Insights */}
+      <Analytics />
+      <SpeedInsights />
     </BrowserRouter>
   );
 }

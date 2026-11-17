@@ -25,6 +25,8 @@ export interface Project {
   stack: string[];
   kind: ProjectKind;
   image: string;
+  /** Versiones responsive de la imagen (640, 1280 y 1600 px). */
+  imageSrcSet?: string;
   demoUrl: string;
   repoUrl: string;
   videoUrl?: string;
@@ -49,6 +51,7 @@ export interface Profile {
   location: string;
   email: string;
   photo: string;
+  photoSrcSet?: string;
   links: {
     github: string;
     linkedin: string;

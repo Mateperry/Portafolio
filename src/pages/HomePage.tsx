@@ -30,6 +30,8 @@ const HomePage = () => {
         <Card className="mx-auto w-full max-w-sm overflow-hidden p-2 md:max-w-none">
           <img
             src={profile.photo}
+            srcSet={profile.photoSrcSet}
+            sizes="(min-width: 768px) 420px, 384px"
             alt={`Foto de ${profile.name}`}
             width={1024}
             height={1024}

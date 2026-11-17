@@ -69,6 +69,8 @@ const ProjectDetailPage = () => {
         <Card className="mt-10 overflow-hidden p-2">
           <img
             src={project.image}
+            srcSet={project.imageSrcSet}
+            sizes="(min-width: 896px) 832px, 100vw"
             alt={`Captura de ${project.title}`}
             width={1600}
             height={975}
