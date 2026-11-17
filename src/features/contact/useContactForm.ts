@@ -1,29 +1,34 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { profile } from "../../data/profile";
-import { validateContact } from "./contactSchema";
+import { validateContact, type ContactErrors } from "./contactSchema";
+
+export type ContactStatus = "idle" | "sending" | "success" | "error";
 
 const GENERIC_ERROR = "No pudimos enviar tu mensaje. Inténtalo de nuevo más tarde.";
 const NETWORK_ERROR = `No hay conexión o el servicio no respondió. Escríbeme directo a ${profile.email}.`;
 
-async function readErrorDetail(response) {
+async function readErrorDetail(response: Response): Promise<string> {
   try {
-    const data = await response.json();
-    return Array.isArray(data.errors) ? data.errors.map((err) => err.message).join(", ") : "";
+    const data: unknown = await response.json();
+    if (data && typeof data === "object" && "errors" in data && Array.isArray(data.errors)) {
+      return data.errors
+        .map((err: unknown) => (err && typeof err === "object" && "message" in err ? String(err.message) : ""))
+        .filter(Boolean)
+        .join(", ");
+    }
+    return "";
   } catch {
     return "";
   }
 }
 
-/**
- * Estado y envío del formulario de contacto.
- * status: "idle" | "sending" | "success" | "error".
- */
-export function useContactForm({ endpoint }) {
-  const [status, setStatus] = useState("idle");
+/** Estado y envío del formulario de contacto. */
+export function useContactForm({ endpoint }: { endpoint: string }) {
+  const [status, setStatus] = useState<ContactStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [fieldErrors, setFieldErrors] = useState({});
+  const [fieldErrors, setFieldErrors] = useState<ContactErrors>({});
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));

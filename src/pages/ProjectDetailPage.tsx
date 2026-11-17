@@ -8,7 +8,7 @@ const ProjectDetailPage = () => {
   const { slug } = useParams();
 
   // Compatibilidad con URLs viejas como /proyecto/Deportes
-  const legacySlug = LEGACY_SLUGS[slug];
+  const legacySlug = slug ? LEGACY_SLUGS[slug] : undefined;
   if (legacySlug) return <Navigate to={`/proyecto/${legacySlug}`} replace />;
 
   const project = getProjectBySlug(slug);

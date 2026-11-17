@@ -40,6 +40,7 @@ npm run dev        # http://localhost:5173
 | `npm run build` | Build de producción en `dist/` |
 | `npm run preview` | Sirve el build en local |
 | `npm run lint` | ESLint sobre todo el repo |
+| `npm run typecheck` | Verificación de tipos de TypeScript (sin generar archivos) |
 
 | `npm run images:optimize -- <entrada> <salida>` | Convierte imágenes a WebP (máx. 1600 px, calidad 80) |
 

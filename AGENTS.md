@@ -102,7 +102,7 @@ Portafolio personal de Mateo Castro con perfil **Desarrollador Full Stack**. Lo 
 - **Pruebas**: Vitest + Testing Library (desde la Fase 7a).
 - **CI**: GitHub Actions, job `ci` (desde la Fase 2b).
 - **Despliegue**: Vercel (`main` = producción; `dev`, `test` y cada PR generan preview).
-- **TypeScript**: opcional desde la Fase 3c; si se adopta, todo el código nuevo va en TypeScript.
+- **TypeScript** estricto desde la Fase 3c: todo el código nuevo va en `.ts` / `.tsx`. Tipos de datos en `src/data/types.ts`. Prohibido `any` salvo un caso justificado con comentario. `npm run typecheck` debe pasar.
 
 ### Estructura actual (hasta la Fase 3a)
 

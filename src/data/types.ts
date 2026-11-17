@@ -1,0 +1,48 @@
+import type { IconType } from "react-icons";
+
+export type TechCategory = "frontend" | "backend" | "database" | "tools";
+export type TechLevel = "daily" | "projects" | "learning";
+
+export interface Technology {
+  key: string;
+  label: string;
+  icon: IconType;
+  category: TechCategory;
+  level: TechLevel;
+  /** Texto corto para la sección de stack. Sin texto no se muestra ahí. */
+  description?: string;
+}
+
+export type ProjectKind = "fullstack" | "frontend";
+
+export interface Project {
+  slug: string;
+  title: string;
+  summary: string;
+  description: string[];
+  highlights: string[];
+  /** Keys de src/data/technologies.ts */
+  stack: string[];
+  kind: ProjectKind;
+  image: string;
+  demoUrl: string;
+  repoUrl: string;
+  videoUrl?: string;
+  docsUrl?: string;
+  featured: boolean;
+}
+
+export interface Profile {
+  name: string;
+  fullName: string;
+  headline: string;
+  summary: string;
+  location: string;
+  email: string;
+  photo: string;
+  links: {
+    github: string;
+    linkedin: string;
+    cv: string;
+  };
+}

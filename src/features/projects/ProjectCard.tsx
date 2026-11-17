@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import type { Project } from "../../data/types";
 import TechBadge from "./TechBadge";
 
 /**
  * Tarjeta de proyecto de la página de proyectos.
  * compact: versión corta de "Otros proyectos" (primer párrafo y solo "Ver más").
  */
-const ProjectCard = ({ project, compact = false }) => {
+const ProjectCard = ({ project, compact = false }: { project: Project; compact?: boolean }) => {
   return (
     <div className="bg-[#1f1f2e] border border-purple-500 p-5 rounded-xl shadow-lg hover:scale-105 transition">
       <img

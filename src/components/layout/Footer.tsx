@@ -1,7 +1,13 @@
 const linkClass =
   "hover:underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400";
 
-const Footer = ({ onOpenPrivacy, onOpenTerms, onOpenContact }) => {
+interface FooterProps {
+  onOpenPrivacy: () => void;
+  onOpenTerms: () => void;
+  onOpenContact: () => void;
+}
+
+const Footer = ({ onOpenPrivacy, onOpenTerms, onOpenContact }: FooterProps) => {
   const year = new Date().getFullYear();
 
   return (

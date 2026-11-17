@@ -1,13 +1,14 @@
+import type { Project } from "./types";
 import moviesImage from "../assets/images/pcpeliculas.webp";
 import sportsImage from "../assets/images/pcdeports.webp";
 import phoneComparatorImage from "../assets/images/pccomparador.webp";
 
 /**
  * Fuente única de los proyectos.
- * stack: keys de src/data/technologies.js.
+ * stack: keys de src/data/technologies.ts.
  * kind: "fullstack" | "frontend".
  */
-export const projects = [
+export const projects: Project[] = [
   {
     slug: "peliculas",
     title: "Página de películas",
@@ -87,15 +88,15 @@ export const projects = [
 ];
 
 /** URLs viejas (con mayúsculas) que deben seguir funcionando. */
-export const LEGACY_SLUGS = {
+export const LEGACY_SLUGS: Record<string, string> = {
   Deportes: "deportes",
   Comparadormovil: "comparador-moviles",
 };
 
-export function getProjectBySlug(slug) {
+export function getProjectBySlug(slug: string | undefined): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getFeaturedProjects() {
+export function getFeaturedProjects(): Project[] {
   return projects.filter((project) => project.featured);
 }

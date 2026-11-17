@@ -9,7 +9,6 @@ import {
   FaLaptopCode,
   FaRocket,
   FaTools,
-  FaGamepad,
   FaBrain,
   FaLightbulb,
 } from "react-icons/fa";

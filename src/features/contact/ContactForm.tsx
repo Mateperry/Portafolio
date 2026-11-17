@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
-import { useContactForm } from "./useContactForm";
+import type { ContactField } from "./contactSchema";
+import { useContactForm, type ContactStatus } from "./useContactForm";
 
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpwdewja";
 
@@ -31,14 +32,14 @@ const VARIANTS = {
   },
 };
 
-const BUTTON_TEXT = {
+const BUTTON_TEXT: Record<ContactStatus, string> = {
   idle: "Enviar mensaje",
   sending: "Enviando...",
   success: "¡Enviado!",
   error: "Error al enviar",
 };
 
-function FieldError({ id, message }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
     <p id={id} className="mt-1 text-sm text-red-400">
@@ -47,14 +48,16 @@ function FieldError({ id, message }) {
   );
 }
 
-const ContactForm = ({ variant = "page", idPrefix = "contact" }) => {
+type ContactFormVariant = keyof typeof VARIANTS;
+
+const ContactForm = ({ variant = "page", idPrefix = "contact" }: { variant?: ContactFormVariant; idPrefix?: string }) => {
   const styles = VARIANTS[variant];
   const { status, errorMessage, fieldErrors, handleSubmit } = useContactForm({
     endpoint: FORMSPREE_ENDPOINT,
   });
-  const fieldId = (name) => `${idPrefix}-${name}`;
-  const errorId = (name) => `${idPrefix}-${name}-error`;
-  const describedBy = (name) => (fieldErrors[name] ? errorId(name) : undefined);
+  const fieldId = (name: ContactField) => `${idPrefix}-${name}`;
+  const errorId = (name: ContactField) => `${idPrefix}-${name}-error`;
+  const describedBy = (name: ContactField) => (fieldErrors[name] ? errorId(name) : undefined);
 
   return (
     <form onSubmit={handleSubmit} className={styles.form} noValidate>

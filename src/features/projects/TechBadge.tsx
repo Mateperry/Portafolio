@@ -2,7 +2,7 @@ import { getTechnology } from "../../data/technologies";
 import { cn } from "../../lib/cn";
 
 /** Chip de una tecnología por su key. No pinta nada si la key no existe. */
-const TechBadge = ({ techKey, className }) => {
+const TechBadge = ({ techKey, className }: { techKey: string; className?: string }) => {
   const tech = getTechnology(techKey);
   if (!tech) return null;
   const Icon = tech.icon;

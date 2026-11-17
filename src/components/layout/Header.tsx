@@ -13,7 +13,7 @@ const Header = () => {
   // Cierra el menú móvil con la tecla Escape
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);

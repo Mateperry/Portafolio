@@ -4,10 +4,11 @@ import "swiper/css/pagination";
 import { LEVEL_LABELS, technologies } from "../../data/technologies";
 import { profile } from "../../data/profile";
 import { cn } from "../../lib/cn";
+import type { TechLevel, Technology } from "../../data/types";
 
 const skills = technologies.filter((tech) => tech.description);
 
-const LevelBadge = ({ level, className }) => (
+const LevelBadge = ({ level, className }: { level: TechLevel; className?: string }) => (
   <span
     className={cn(
       "inline-block px-2 py-0.5 text-xs font-semibold rounded-full text-black",
@@ -19,7 +20,7 @@ const LevelBadge = ({ level, className }) => (
   </span>
 );
 
-const SkillHeader = ({ tech, titleClass, authorClass }) => {
+const SkillHeader = ({ tech, titleClass, authorClass }: { tech: Technology; titleClass: string; authorClass: string }) => {
   const Icon = tech.icon;
   return (
     <div className="flex items-center gap-3">

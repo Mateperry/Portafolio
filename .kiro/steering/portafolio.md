@@ -23,6 +23,7 @@ inclusion: always
 - No hagas force push ni reescribas historial.
 
 ## Código
+- TypeScript estricto: código nuevo en .ts/.tsx, sin any (salvo un caso justificado con comentario). npm run typecheck debe pasar.
 - Componentes pequeños con una sola responsabilidad. Sin duplicar lógica ni datos (proyectos, tecnologías y perfil viven en un solo lugar desde la Fase 3a).
 - Sin CSS inline (style={{}}) salvo valores calculados imposibles en Tailwind.
 - Desde la Fase 4: prohibido usar colores hex sueltos en componentes; solo tokens del tema (src/styles/tokens.css).
@@ -39,7 +40,7 @@ inclusion: always
 - Nunca pongas claves en el código. Los secretos del servidor (RESEND_API_KEY, etc.) van sin prefijo VITE_ y solo en Vercel.
 
 ## Antes de terminar cada tarea
-1. Corre npm run lint y npm run build (y npm test cuando exista). Deben pasar.
+1. Corre npm run lint, npm run typecheck y npm run build (y npm test cuando exista). Deben pasar.
 2. Entrega este resumen:
    - Qué hiciste
    - Archivos impactados

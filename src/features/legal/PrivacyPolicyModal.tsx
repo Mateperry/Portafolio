@@ -1,6 +1,6 @@
 import Modal from "../../components/layout/Modal";
 
-const PrivacyPolicyModal = ({ isOpen, onClose }) => {
+const PrivacyPolicyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Política de Privacidad">
       <div className="prose max-w-none text-white">

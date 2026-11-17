@@ -13,16 +13,17 @@ import {
   SiReact,
   SiTailwindcss,
 } from "react-icons/si";
+import type { TechCategory, TechLevel, Technology } from "./types";
 
 // Etiquetas visibles de cada categoría y nivel
-export const CATEGORY_LABELS = {
+export const CATEGORY_LABELS: Record<TechCategory, string> = {
   frontend: "Frontend",
   backend: "Backend",
   database: "Bases de datos",
   tools: "Herramientas",
 };
 
-export const LEVEL_LABELS = {
+export const LEVEL_LABELS: Record<TechLevel, string> = {
   daily: "Uso a diario",
   projects: "En proyectos",
   learning: "Aprendiendo",
@@ -33,7 +34,7 @@ export const LEVEL_LABELS = {
  * key: identificador que usan los proyectos en su campo stack.
  * description: texto corto para la sección de stack (opcional).
  */
-export const technologies = [
+export const technologies: Technology[] = [
   {
     key: "html",
     label: "HTML5",
@@ -150,6 +151,6 @@ export const technologies = [
 const technologiesByKey = new Map(technologies.map((tech) => [tech.key, tech]));
 
 /** Devuelve la tecnología por su key o undefined si no existe. */
-export function getTechnology(key) {
+export function getTechnology(key: string): Technology | undefined {
   return technologiesByKey.get(key);
 }

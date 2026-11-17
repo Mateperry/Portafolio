@@ -2,7 +2,7 @@ import Modal from "../../components/layout/Modal";
 import { profile } from "../../data/profile";
 import ContactForm from "./ContactForm";
 
-const ContactModal = ({ isOpen, onClose }) => {
+const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Contáctanos">
       <div className="prose max-w-none">

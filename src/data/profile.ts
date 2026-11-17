@@ -1,7 +1,8 @@
+import type { Profile } from "./types";
 import photo from "../assets/images/Mateo.avif";
 
 // Datos públicos del perfil. Header, Inicio, Sobre mí y Contacto leen de aquí.
-export const profile = {
+export const profile: Profile = {
   name: "Mateo Castro",
   fullName: "Mateo Castro Useche",
   headline: "Desarrollador Full Stack",

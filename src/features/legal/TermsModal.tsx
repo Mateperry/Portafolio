@@ -1,6 +1,6 @@
 import Modal from "../../components/layout/Modal";
 
-const TermsModal = ({ isOpen, onClose }) => {
+const TermsModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Términos y Condiciones">
       <div className="prose max-w-none text-white">
