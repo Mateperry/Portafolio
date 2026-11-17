@@ -1,11 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FocusEvent, type FormEvent } from "react";
 import { profile } from "../../data/profile";
-import { validateContact, type ContactErrors } from "./contactSchema";
+import { validateContact, type ContactErrors, type ContactField } from "./contactSchema";
 
 export type ContactStatus = "idle" | "sending" | "success" | "error";
 
 const GENERIC_ERROR = "No pudimos enviar tu mensaje. Inténtalo de nuevo más tarde.";
 const NETWORK_ERROR = `No hay conexión o el servicio no respondió. Escríbeme directo a ${profile.email}.`;
+const FIELDS: ContactField[] = ["name", "email", "message"];
 
 async function readErrorDetail(response: Response): Promise<string> {
   try {
@@ -22,17 +23,27 @@ async function readErrorDetail(response: Response): Promise<string> {
   }
 }
 
-/** Estado y envío del formulario de contacto. */
+const isContactField = (name: string): name is ContactField => (FIELDS as string[]).includes(name);
+
+/** Estado, validación en vivo y envío del formulario de contacto. */
 export function useContactForm({ endpoint }: { endpoint: string }) {
   const [status, setStatus] = useState<ContactStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<ContactErrors>({});
 
+  // Valida un campo al salir de él (solo muestra el error de ese campo)
+  const handleBlur = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, form } = event.currentTarget;
+    if (!form || !isContactField(name)) return;
+    const result = validateContact(Object.fromEntries(new FormData(form)));
+    const message = result.success ? undefined : result.errors[name];
+    setFieldErrors((current) => ({ ...current, [name]: message }));
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    const result = validateContact(values);
+    const result = validateContact(Object.fromEntries(new FormData(form)));
 
     if (!result.success) {
       setFieldErrors(result.errors);
@@ -68,5 +79,5 @@ export function useContactForm({ endpoint }: { endpoint: string }) {
     }
   };
 
-  return { status, errorMessage, fieldErrors, handleSubmit };
+  return { status, errorMessage, fieldErrors, handleBlur, handleSubmit };
 }

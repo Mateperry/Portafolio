@@ -1,181 +1,112 @@
-
-import {
-  FaMapMarkerAlt,
-  FaCode,
-  FaFootballBall,
-  FaEnvelope,
-  FaGraduationCap,
-  FaJava,
-  FaLaptopCode,
-  FaRocket,
-  FaTools,
-  FaBrain,
-  FaLightbulb,
-} from "react-icons/fa";
-import {
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-  SiMysql,
-  SiPython,
-  SiFlutter,
-  SiAngular,
-  SiNodedotjs,
-  SiMongodb,
-} from "react-icons/si";
-import backgroundImage from "../assets/images/fondosobremi.webp";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
+import { Chip } from "../components/ui/Chip";
+import Section from "../components/ui/Section";
 import { profile } from "../data/profile";
+import { technologies } from "../data/technologies";
+
+// Línea de tiempo sin fechas: solo lo que el perfil ya contaba
+const TIMELINE = [
+  {
+    title: "Ingeniería de Software",
+    place: "Universidad Manuela Beltrán",
+    detail: "En curso.",
+  },
+  {
+    title: "Atención al cliente",
+    place: "Experiencia laboral",
+    detail: "Fortaleció mi empatía, organización y capacidad de resolver problemas.",
+  },
+  {
+    title: "Proyectos personales",
+    place: "Autoaprendizaje",
+    detail:
+      "Sistemas de conversión de unidades, calculadoras científicas, componentes interactivos en React y clones funcionales como Netflix UI.",
+  },
+];
+
+const INTERESTS = [
+  "Inteligencia artificial y neurociencia: sueño con crear una IA personalizada para cada persona.",
+  "Diseño UX/UI.",
+  "Fútbol y baloncesto, videojuegos y documentales de ciencia.",
+];
+
+const learning = technologies.filter((tech) => tech.level === "learning");
+
 const AboutPage = () => {
   return (
-    <section className=" text-[#c1c0c0]">
-      {/* Fondo superior */}
-      <div className="relative bg-gradient-to-b from-[#111827] to-[#1f2937] h-[500px] flex items-center justify-center">
-        <img
-          src={backgroundImage}
-          alt=""
-          width={1600}
-          height={900}
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-        />
-        <div className="relative z-10 text-center">
-          <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+    <>
+      <Section as="h1" eyebrow="Sobre mí" title={profile.fullName} subtitle={profile.headline}>
+        <div className="grid items-start gap-8 md:grid-cols-[280px_1fr]">
+          <Card className="mx-auto w-full max-w-[280px] overflow-hidden p-2">
             <img
               src={profile.photo}
-              alt="Foto de Mateo Castro"
+              alt={`Foto de ${profile.name}`}
               width={1024}
               height={1024}
-              className="w-full h-full object-cover"
+              className="aspect-square w-full rounded-md object-cover"
             />
-          </div>
-          <div className="mt-4 flex justify-center gap-4">
-            <a
-              href={profile.links.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white text-black font-medium px-4 py-1 rounded hover:bg-gray-200 transition"
-            >
-              CV
-            </a>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-black text-white font-medium px-4 py-1 rounded hover:bg-gray-800 transition"
-            >
-              Proyecto GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Contenido */}
-      <div className="py-12 px-6 md:px-20 max-w-5xl mx-auto text-center">
-        <h1 className="text-4xl font-bold mb-4">Sobre mí</h1>
-        <p className="text-lg text-[#c1c0c0] mb-10 max-w-3xl mx-auto">
-          ¡Hola! Soy <span className="font-semibold text-white">Deiner Mateo Castro Useche</span>, desarrollador en formación y creador de ideas funcionales. Me enfoco en aprender constantemente y en aportar valor con tecnología.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-10 text-left">
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaMapMarkerAlt className="text-red-500" /> Ubicación
-            </h3>
-            <p>Cundinamarca, Colombia · Disponible remoto o híbrido.</p>
-          </div>
-
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaGraduationCap className="text-blue-500" /> Educación
-            </h3>
-            <p>Estudiante de Ingeniería de Software en la Universidad Manuela Beltrán.</p>
-          </div>
-
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaTools className="text-yellow-600" /> Experiencia
-            </h3>
-            <p>He trabajado en atención al cliente, lo cual fortaleció mi empatía, organización y capacidad de resolver problemas.</p>
-          </div>
-
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaRocket className="text-pink-500" /> Objetivo profesional
-            </h3>
-            <p>Crear aplicaciones accesibles, intuitivas y potentes que marquen una diferencia positiva en la vida de los usuarios.</p>
-          </div>
-
-          <div className="md:col-span-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaCode className="text-green-600" /> Tecnologías que manejo
-            </h3>
-            <div className="flex flex-wrap gap-4 text-2xl">
-              <SiJavascript className="hover:scale-110 transition text-yellow-500" title="JavaScript" />
-              <SiReact className="hover:scale-110 transition text-cyan-500" title="React" />
-              <SiTailwindcss className="hover:scale-110 transition text-sky-500" title="Tailwind CSS" />
-              <SiMysql className="hover:scale-110 transition text-blue-700" title="MySQL" />
-              <SiAngular className="hover:scale-110 transition text-red-600" title="Angular" />
-              <SiFlutter className="hover:scale-110 transition text-blue-400" title="Flutter" />
-              <SiPython className="hover:scale-110 transition text-yellow-600" title="Python" />
-              <FaJava className="hover:scale-110 transition text-red-500" title="Java" />
-              <SiMongodb className="hover:scale-110 transition text-green-700" title="MongoDB" />
-              <SiNodedotjs className="hover:scale-110 transition text-green-600" title="Node.js" />
+          </Card>
+          <Card variant="solid" className="p-6 sm:p-8">
+            <div className="space-y-4 leading-relaxed text-ink-muted">
+              {profile.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>
+                <span className="font-medium text-ink">Objetivo profesional: </span>
+                crear aplicaciones accesibles, intuitivas y potentes que marquen una diferencia positiva en la vida de
+                los usuarios.
+              </p>
             </div>
-          </div>
-
-          <div className="md:col-span-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaLaptopCode className="text-indigo-600" /> Proyectos personales
-            </h3>
-            <p>
-              He creado sistemas de conversión de unidades, calculadoras científicas, componentes interactivos en React y clones funcionales como Netflix UI.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaBrain className="text-indigo-700" /> Filosofía
-            </h3>
-            <p>Aprender no es una opción, es mi estilo de vida. Cada línea de código es una oportunidad de mejorar.</p>
-          </div>
-
-          <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaLightbulb className="text-yellow-500" /> Curiosidades
-            </h3>
-            <p>
-              Me fascina la neurociencia, el diseño UX/UI, y sueño con crear una IA personalizada para cada persona.
-            </p>
-          </div>
-
-          <div className="md:col-span-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaFootballBall className="text-orange-500" /> Intereses personales
-            </h3>
-            <p>
-              Disfruto el fútbol y el baloncesto. También me relajo jugando videojuegos y viendo documentales de ciencia.
-            </p>
-          </div>
-
-          <div className="md:col-span-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold mb-2">
-              <FaEnvelope className="text-purple-600" /> Contacto
-            </h3>
-            <p className="text-white font-semibold mb-2">
-              {profile.email}
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-block bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
-            >
-              ¡Mándame un correo!
-            </a>
-          </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href={profile.links.cv} target="_blank" rel="noopener noreferrer">
+                Ver CV
+              </Button>
+              <Button href={profile.links.github} target="_blank" rel="noopener noreferrer" variant="secondary">
+                GitHub
+              </Button>
+            </div>
+          </Card>
         </div>
-      </div>
-    </section>
+      </Section>
+
+      <Section title="Formación y experiencia" className="pt-0 md:pt-0">
+        <ol className="relative space-y-6 border-l border-line pl-6">
+          {TIMELINE.map((item) => (
+            <li key={item.title} className="relative">
+              <span aria-hidden="true" className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-bg bg-accent" />
+              <h3 className="font-semibold text-ink">{item.title}</h3>
+              <p className="font-mono text-xs text-ink-muted">{item.place}</p>
+              <p className="mt-1 text-sm text-ink-muted">{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title="Qué estoy aprendiendo" className="pt-0 md:pt-0">
+        <ul className="flex flex-wrap gap-2">
+          {learning.map((tech) => (
+            <li key={tech.key}>
+              <Chip icon={tech.icon}>{tech.label}</Chip>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Intereses" className="pt-0 md:pt-0">
+        <Card className="p-6">
+          <ul className="list-disc space-y-2 pl-5 text-ink-muted">
+            {INTERESTS.map((interest) => (
+              <li key={interest}>{interest}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm italic text-ink-muted">
+            “Aprender no es una opción, es mi estilo de vida. Cada línea de código es una oportunidad de mejorar.”
+          </p>
+        </Card>
+      </Section>
+    </>
   );
 };
 
 export default AboutPage;
-
-

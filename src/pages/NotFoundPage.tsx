@@ -1,18 +1,17 @@
-import { Link } from "react-router-dom";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
 
 const NotFoundPage = () => {
   return (
-    <section className="text-white py-24 px-6 text-center min-h-[60vh] flex flex-col items-center justify-center">
-      <h1 className="text-4xl md:text-5xl font-bold mb-4">Página no encontrada</h1>
-      <p className="text-gray-300 mb-8 max-w-md">
-        La dirección que buscas no existe o fue movida.
-      </p>
-      <Link
-        to="/"
-        className="px-6 py-3 text-white font-semibold rounded-md bg-purple-600 hover:bg-purple-700 transition"
-      >
-        Volver al inicio
-      </Link>
+    <section className="mx-auto flex min-h-[60vh] max-w-xl items-center px-5 py-16">
+      <Card className="w-full p-8 text-center sm:p-10">
+        <p className="font-mono text-sm text-accent">404</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">Página no encontrada</h1>
+        <p className="mt-3 text-ink-muted">La dirección que buscas no existe o fue movida.</p>
+        <Button to="/" className="mt-8">
+          Volver al inicio
+        </Button>
+      </Card>
     </section>
   );
 };

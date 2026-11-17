@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { buttonClasses } from "../ui/buttonClasses";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -24,14 +25,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     if (!this.state.hasError) return this.props.children;
 
     return (
-      <section className="text-white py-24 px-6 text-center min-h-[60vh] flex flex-col items-center justify-center">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">Algo salió mal</h1>
-        <p className="text-gray-300 mb-8">Recarga la página o vuelve al inicio.</p>
+      <section className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-5 py-16 text-center">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">Algo salió mal</h1>
+        <p className="mt-3 text-ink-muted">Recarga la página o vuelve al inicio.</p>
         {/* Enlace normal (no Link) para recargar la app desde cero */}
-        <a
-          href="/"
-          className="px-6 py-3 text-white font-semibold rounded-md bg-purple-600 hover:bg-purple-700 transition"
-        >
+        <a href="/" className={buttonClasses("primary", "md", "mt-8")}>
           Volver al inicio
         </a>
       </section>

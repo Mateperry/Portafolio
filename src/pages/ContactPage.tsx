@@ -1,25 +1,56 @@
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FiFileText, FiMail } from "react-icons/fi";
+import Card from "../components/ui/Card";
+import Section from "../components/ui/Section";
 import { profile } from "../data/profile";
 import ContactForm from "../features/contact/ContactForm";
 
+const linkClass =
+  "flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-ink transition-colors hover:bg-accent-soft";
+
 const ContactPage = () => {
   return (
-    <section className="min-h-screen py-20 px-6 md:px-32 text-white">
-      <div className="max-w-4xl mx-auto text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">¿Hablamos? 📬</h1>
-        <p className="text-gray-300">
-          Si tienes un proyecto, idea o simplemente deseas saludar, no dudes en enviarme un mensaje.
-        </p>
-      </div>
+    <Section
+      as="h1"
+      eyebrow="Contacto"
+      title="¿Hablamos?"
+      subtitle="Si tienes un proyecto, una vacante o simplemente quieres saludar, escríbeme."
+    >
+      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <Card variant="solid" className="p-6 sm:p-8">
+          <ContactForm idPrefix="contact" />
+        </Card>
 
-      <ContactForm variant="page" idPrefix="contact" />
-
-      <div className="mt-12 text-center text-gray-400">
-        <p>O también puedes escribirme directamente a:</p>
-        <a href={`mailto:${profile.email}`} className="text-blue-400 hover:underline">
-          {profile.email}
-        </a>
+        <Card className="h-fit p-4">
+          <h2 className="px-3 pb-2 pt-1 font-mono text-xs uppercase tracking-widest text-accent">Otros canales</h2>
+          <ul className="space-y-1">
+            <li>
+              <a href={`mailto:${profile.email}`} className={linkClass}>
+                <FiMail aria-hidden="true" className="h-4 w-4 text-ink-muted" /> {profile.email}
+              </a>
+            </li>
+            <li>
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <FaGithub aria-hidden="true" className="h-4 w-4 text-ink-muted" /> GitHub
+              </a>
+            </li>
+            {profile.links.linkedin && (
+              <li>
+                <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <FaLinkedinIn aria-hidden="true" className="h-4 w-4 text-ink-muted" /> LinkedIn
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <FiFileText aria-hidden="true" className="h-4 w-4 text-ink-muted" /> Hoja de vida (CV)
+              </a>
+            </li>
+          </ul>
+          <p className="mt-3 border-t border-line px-3 pt-3 text-xs text-ink-muted">{profile.location}</p>
+        </Card>
       </div>
-    </section>
+    </Section>
   );
 };
 
