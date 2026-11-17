@@ -41,7 +41,17 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Sirve el build en local |
 | `npm run lint` | ESLint sobre todo el repo |
 
-Los scripts de pruebas (`npm test`), optimización de imágenes y verificación de tipos se agregan en sus fases del plan.
+| `npm run images:optimize -- <entrada> <salida>` | Convierte imágenes a WebP (máx. 1600 px, calidad 80) |
+
+## Imágenes nuevas
+
+Ninguna imagen del sitio debe pesar más de 300 KB. Para agregar una:
+
+1. Pon el original en una carpeta temporal fuera de `src/` (por ejemplo `originales/`, que no se sube).
+2. Corre `npm run images:optimize -- originales src/assets/images`. Genera `<nombre>.webp` de máximo 1600 px de ancho e imprime el peso antes y después.
+3. Importa el `.webp` en el componente y agrega `width`, `height`, `loading="lazy"` y `decoding="async"` si la imagen no está en la primera pantalla.
+
+Para imágenes responsive agrega `--widths=640,1280` y se generan también `<nombre>-640.webp` y `<nombre>-1280.webp`.
 
 ## Variables de entorno
 

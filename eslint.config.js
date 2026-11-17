@@ -30,4 +30,16 @@ export default [
       ],
     },
   },
+  {
+    // Scripts de mantenimiento que corren en Node, no en el navegador
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: globals.node,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+    },
+  },
 ]

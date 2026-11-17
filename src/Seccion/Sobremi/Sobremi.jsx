@@ -33,7 +33,9 @@ const SobreMi = () => {
       <div className="relative bg-gradient-to-b from-[#111827] to-[#1f2937] h-[500px] flex items-center justify-center">
         <img
           src={img1}
-          alt="Fondo"
+          alt=""
+          width={1600}
+          height={900}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />
         <div className="relative z-10 text-center">
@@ -41,6 +43,8 @@ const SobreMi = () => {
             <img
               src={img2}
               alt="Foto de Mateo Castro"
+              width={1024}
+              height={1024}
               className="w-full h-full object-cover"
             />
           </div>

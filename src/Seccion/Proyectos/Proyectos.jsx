@@ -11,9 +11,9 @@ import {
   SiExpress,
   SiMongodb,
 } from "react-icons/si";
-import img1 from "../../Images/pcpeliculas.png";
-import img2 from "../../Images/pcdeports.png";
-import img3 from "../../Images/pccomparador.png";
+import img1 from "../../Images/pcpeliculas.webp";
+import img2 from "../../Images/pcdeports.webp";
+import img3 from "../../Images/pccomparador.webp";
 
 // Configuramos cada tecnología con ícono, nombre y color
 const TECNOLOGIAS = {
@@ -74,6 +74,10 @@ const Proyectos = () => {
             <img
               src={proyecto.imagen}
               alt={proyecto.titulo}
+              width={1600}
+              height={975}
+              loading="lazy"
+              decoding="async"
               className="w-full h-40 object-contain mb-4"
             />
             <h3 className="text-xl font-semibold mb-2">{proyecto.titulo}</h3>

@@ -23,7 +23,7 @@ const Inicio = () => {
               <Tilt>
                 <img
                   src={myImg}
-                  alt="Foto de Mateo Castro"
+                  alt="Foto de Mateo Castro" width={1024} height={1024}
                   className="w-40 sm:w-28 rounded-2xl md:hidden"
                 />
               </Tilt>
@@ -58,7 +58,7 @@ const Inicio = () => {
             <Tilt>
               <img
                 src={myImg}
-                alt="Foto de Mateo Castro"
+                alt="Foto de Mateo Castro" width={1024} height={1024}
                 className="w-72 md:w-80 lg:w-96 rounded-3xl hover:scale-105 transition duration-300 ease-in-out"
               />
             </Tilt>

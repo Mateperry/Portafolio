@@ -12,9 +12,9 @@ import {
 } from "react-icons/si";
 import NotFound from "../NotFound";
 
-import img1 from "../../Images/pcpeliculas.png";
-import img2 from "../../Images/pcdeports.png";
-import img3 from "../../Images/pccomparador.png";
+import img1 from "../../Images/pcpeliculas.webp";
+import img2 from "../../Images/pcdeports.webp";
+import img3 from "../../Images/pccomparador.webp";
 
 const TECNOLOGIAS = {
   javascript: { icon: SiJavascript, color: "text-yellow-400", nombre: "JavaScript" },
@@ -107,6 +107,8 @@ const ProyectoIndividual = () => {
       <img
         src={proyecto.imagenPrincipal}
         alt={proyecto.titulo}
+        width={1600}
+        height={975}
         className="w-full max-w-4xl mx-auto rounded-lg mb-10"
       />
 
@@ -211,6 +213,10 @@ const ProyectoIndividual = () => {
               <img
                 src={proj.imagenPrincipal}
                 alt={proj.titulo}
+                width={1600}
+                height={975}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-40 object-contain mb-4"
               />
               <h3 className="text-xl font-semibold mb-2">{proj.titulo}</h3>

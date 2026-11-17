@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import img1 from "../Images/imagencreando.png";
+import img1 from "../Images/imagencreando.webp";
 import { Link } from "react-router-dom";
 
 // Alias con mayúscula: el lint actual no reconoce el uso de motion.div en JSX
@@ -30,6 +30,9 @@ const Creando = () => {
         <img
           src={img1}
           alt=""
+          width={1024}
+          height={1024}
+          decoding="async"
           className="w-full h-auto object-contain"
         />
       </div>

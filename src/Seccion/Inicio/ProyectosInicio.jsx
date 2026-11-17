@@ -12,9 +12,9 @@ import {
   SiMongodb,
 } from "react-icons/si";
 
-import img1 from "../../Images/pcdeports.png";
-import img2 from "../../Images/pcpeliculas.png";
-import img3 from "../../Images/pccomparador.png";
+import img1 from "../../Images/pcdeports.webp";
+import img2 from "../../Images/pcpeliculas.webp";
+import img3 from "../../Images/pccomparador.webp";
 
 // Configuramos cada tecnología
 const TECNOLOGIAS = {
@@ -86,6 +86,10 @@ const ProyectosInicio = () => {
                 <img
                   src={imagen}
                   alt={titulo}
+                  width={1600}
+                  height={975}
+                  loading="lazy"
+                  decoding="async"
                   className="w-10/12 h-auto mx-10 object-cover my-9"
                 />
               </div>
