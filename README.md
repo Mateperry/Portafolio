@@ -13,7 +13,7 @@ Portafolio personal de Mateo Castro, **Desarrollador Full Stack**. Muestra el pe
 | Interfaz | React 19, React Router 7 |
 | Build | Vite 6 |
 | Estilos | Tailwind CSS 3 (tokens y modo claro/oscuro desde la Fase 4) |
-| Contacto | Formspree hoy; función serverless propia `api/contact` con Resend y zod desde la Fase 6 |
+| Backend | Función serverless propia `api/contact` en Vercel, con Resend y validación zod compartida |
 | Calidad | ESLint 9; CI en GitHub Actions (Fase 2b); Vitest (Fase 7a) |
 | Despliegue | Vercel |
 
@@ -56,11 +56,43 @@ Para imágenes responsive agrega `--widths=640,1280` y se generan también `<nom
 
 ## Variables de entorno
 
-Hoy el proyecto no necesita variables. En la Fase 6 se agregan `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` (ver [.env.example](.env.example)):
+La función `api/contact` necesita tres variables (ver [.env.example](.env.example)):
 
-- Se configuran en Vercel → *Settings → Environment Variables* para *Preview* y *Production*.
-- En local van en `.env.local`, que Git ignora.
+| Variable | Qué es |
+| --- | --- |
+| `RESEND_API_KEY` | API key de [Resend](https://resend.com) |
+| `CONTACT_TO_EMAIL` | Correo donde llegan los mensajes |
+| `CONTACT_FROM_EMAIL` | Remitente verificado en Resend (para pruebas: `onboarding@resend.dev`) |
+
+- En Vercel: *Settings → Environment Variables*, marcadas para **Production** y **Preview**.
+- En local: en `.env.local`, que Git ignora.
 - **Nunca** uses el prefijo `VITE_` para secretos: Vite incluye esas variables en el código que descarga el navegador.
+
+## API de contacto
+
+El formulario envía a una función serverless propia en Vercel, sin servicios de formularios de terceros:
+
+```text
+Navegador (ContactForm)
+   │  POST /api/contact  (JSON: name, email, message, website, startedAt)
+   ▼
+api/contact.ts  ── valida con el mismo esquema zod del navegador
+   │            ── anti-spam: campo trampa "website" y mínimo 3 s desde que se abrió el formulario
+   ▼
+Resend  ──►  correo a CONTACT_TO_EMAIL (texto plano, Reply-To = visitante)
+```
+
+Respuestas: `200` enviado (o spam descartado en silencio), `400` errores por campo, `405` método no permitido, `415` sin JSON, `500` faltan variables, `502` falló Resend.
+
+**Probar en local:** `npm run dev` (Vite) no sirve `/api`. Usa Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel login
+vercel link          # una vez, para asociar la carpeta al proyecto
+vercel env pull .env.local
+vercel dev           # sirve el sitio y /api/contact en http://localhost:3000
+```
 
 ## Estructura de carpetas
 

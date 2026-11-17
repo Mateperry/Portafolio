@@ -98,7 +98,7 @@ Portafolio personal de Mateo Castro con perfil **Desarrollador Full Stack**. Lo 
 ### Tecnologías
 - **Frontend**: React 19 + Vite 6 (ESM, `"type": "module"`), React Router 7.
 - **Estilos**: Tailwind CSS 3 con tokens del tema (desde la Fase 4).
-- **Backend**: función serverless de Vercel `api/contact` con Resend y zod (desde la Fase 6). Antes de eso el formulario usa Formspree.
+- **Backend**: función serverless de Vercel `api/contact.ts` con Resend y el esquema zod compartido `src/features/contact/contactSchema.ts`. La lógica vive en `api/_lib/` (Vercel no publica como rutas los archivos con `_`). Los imports relativos dentro de `api/` llevan extensión `.js` porque la función corre como ESM.
 - **Pruebas**: Vitest + Testing Library (desde la Fase 7a).
 - **CI**: GitHub Actions, job `ci` (desde la Fase 2b).
 - **Despliegue**: Vercel (`main` = producción; `dev`, `test` y cada PR generan preview).
@@ -218,7 +218,7 @@ Variantes de un componente (`Button` como `<button>`, `Link` o `<a>`; `Card` gla
 Evitar props o hooks demasiado amplios. Un componente recibe solo lo que usa.
 
 ### 6.5 D — Dependency Inversion Principle
-Los componentes dependen de hooks (`useTheme`, `useContactForm`) y no de `localStorage`, `fetch` o un proveedor concreto (Formspree, Resend) directamente.
+Los componentes dependen de hooks (`useTheme`, `useContactForm`) y no de `localStorage`, `fetch` o un proveedor concreto (Resend) directamente.
 
 ### Regla práctica
 SOLID con criterio. No forzar capas o abstracciones artificiales en cambios pequeños.

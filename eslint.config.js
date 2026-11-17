@@ -25,7 +25,7 @@ export default tseslint.config(
   },
   {
     // Configuración de herramientas y scripts que corren en Node
-    files: ['*.config.{js,ts}', 'scripts/**/*.mjs'],
+    files: ['*.config.{js,ts}', 'scripts/**/*.mjs', 'api/**/*.ts'],
     languageOptions: {
       globals: globals.node,
     },

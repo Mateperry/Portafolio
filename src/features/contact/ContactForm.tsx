@@ -2,16 +2,18 @@ import Button from "../../components/ui/Button";
 import { Input, Textarea } from "../../components/ui/Input";
 import { useContactForm } from "./useContactForm";
 
-export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpwdewja";
-
-/** Formulario de contacto compartido por la página y el modal. */
+/** Formulario de contacto compartido por la página y el modal. Envía a /api/contact. */
 const ContactForm = ({ idPrefix = "contact" }: { idPrefix?: string }) => {
-  const { status, errorMessage, fieldErrors, handleBlur, handleSubmit } = useContactForm({
-    endpoint: FORMSPREE_ENDPOINT,
-  });
+  const { status, errorMessage, fieldErrors, handleBlur, handleSubmit } = useContactForm();
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      {/* Trampa para bots: oculta para personas y lectores de pantalla */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`${idPrefix}-website`}>No llenes este campo</label>
+        <input id={`${idPrefix}-website`} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Input
           id={`${idPrefix}-name`}

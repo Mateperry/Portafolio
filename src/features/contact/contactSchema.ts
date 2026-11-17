@@ -1,36 +1,62 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { z } from "zod";
 
-export interface ContactData {
-  name: string;
-  email: string;
-  message: string;
-}
+/**
+ * Esquema único del formulario de contacto. Lo usan el navegador (useContactForm)
+ * y el servidor (api/contact.ts), así la validación es la misma en ambos lados.
+ */
+export const contactSchema = z.object({
+  name: z
+    .string({ required_error: "Escribe tu nombre." })
+    .trim()
+    .min(2, "Escribe un nombre de 2 a 80 caracteres.")
+    .max(80, "Escribe un nombre de 2 a 80 caracteres."),
+  email: z
+    .string({ required_error: "Escribe tu correo." })
+    .trim()
+    .max(120, "El correo puede tener máximo 120 caracteres.")
+    .email("Escribe un correo válido."),
+  message: z
+    .string({ required_error: "Escribe tu mensaje." })
+    .trim()
+    .min(10, "El mensaje debe tener entre 10 y 2000 caracteres.")
+    .max(2000, "El mensaje debe tener entre 10 y 2000 caracteres."),
+  // Trampa para bots: campo oculto que una persona deja vacío
+  website: z.string().max(0, "Campo no permitido.").optional().default(""),
+  // Momento en que se abrió el formulario (milisegundos)
+  startedAt: z.coerce.number({ invalid_type_error: "Falta la marca de tiempo." }).int().nonnegative(),
+});
 
-export type ContactField = keyof ContactData;
+export type ContactInput = z.input<typeof contactSchema>;
+export type ContactData = z.output<typeof contactSchema>;
+export type ContactField = "name" | "email" | "message";
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export type ContactValidation =
   | { success: true; data: ContactData }
   | { success: false; errors: ContactErrors };
 
-/** Valida los datos del formulario de contacto. */
-export function validateContact(values: Record<string, unknown>): ContactValidation {
-  const data: ContactData = {
-    name: String(values.name ?? "").trim(),
-    email: String(values.email ?? "").trim(),
-    message: String(values.message ?? "").trim(),
-  };
+const VISIBLE_FIELDS: ContactField[] = ["name", "email", "message"];
+
+/** Valida y devuelve un mensaje por campo visible (el primero de cada uno). */
+export function validateContact(values: unknown): ContactValidation {
+  const result = contactSchema.safeParse(values);
+  if (result.success) return { success: true, data: result.data };
+
   const errors: ContactErrors = {};
+  for (const issue of result.error.issues) {
+    const field = issue.path[0];
+    if (typeof field === "string" && (VISIBLE_FIELDS as string[]).includes(field)) {
+      const key = field as ContactField;
+      errors[key] ??= issue.message;
+    }
+  }
+  return { success: false, errors };
+}
 
-  if (data.name.length < 2 || data.name.length > 80) {
-    errors.name = "Escribe un nombre de 2 a 80 caracteres.";
-  }
-  if (!EMAIL_PATTERN.test(data.email)) {
-    errors.email = "Escribe un correo válido.";
-  }
-  if (data.message.length < 10 || data.message.length > 2000) {
-    errors.message = "El mensaje debe tener entre 10 y 2000 caracteres.";
-  }
+/** Tiempo mínimo entre abrir el formulario y enviarlo; menos que esto se trata como bot. */
+export const MIN_FILL_TIME_MS = 3000;
 
-  return Object.keys(errors).length === 0 ? { success: true, data } : { success: false, errors };
+/** true si el envío parece automático: honeypot lleno o enviado demasiado rápido. */
+export function looksLikeSpam(data: Pick<ContactData, "website" | "startedAt">, now = Date.now()): boolean {
+  return Boolean(data.website) || now - data.startedAt < MIN_FILL_TIME_MS;
 }
