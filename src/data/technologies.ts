@@ -12,6 +12,16 @@ import {
   SiPython,
   SiReact,
   SiTailwindcss,
+  SiGithubactions,
+  SiPostgresql,
+  SiReactquery,
+  SiResend,
+  SiSupabase,
+  SiTypescript,
+  SiVercel,
+  SiVite,
+  SiVitest,
+  SiZod,
 } from "react-icons/si";
 import type { TechCategory, TechLevel, Technology } from "./types";
 
@@ -60,6 +70,13 @@ export const technologies: Technology[] = [
     description: "Para crear interactividad y funcionalidades dinámicas en las aplicaciones.",
   },
   {
+    key: "typescript",
+    label: "TypeScript",
+    icon: SiTypescript,
+    category: "frontend",
+    level: "projects",
+  },
+  {
     key: "react",
     label: "React",
     icon: SiReact,
@@ -84,6 +101,20 @@ export const technologies: Technology[] = [
     description: "Sistema de clases utilitarias para interfaces modernas y eficientes.",
   },
   {
+    key: "react-query",
+    label: "React Query",
+    icon: SiReactquery,
+    category: "frontend",
+    level: "projects",
+  },
+  {
+    key: "vite",
+    label: "Vite",
+    icon: SiVite,
+    category: "tools",
+    level: "projects",
+  },
+  {
     key: "flutter",
     label: "Flutter",
     icon: SiFlutter,
@@ -105,6 +136,27 @@ export const technologies: Technology[] = [
     icon: SiExpress,
     category: "backend",
     level: "learning",
+  },
+  {
+    key: "vercel-functions",
+    label: "Funciones serverless (Vercel)",
+    icon: SiVercel,
+    category: "backend",
+    level: "projects",
+  },
+  {
+    key: "zod",
+    label: "Zod",
+    icon: SiZod,
+    category: "backend",
+    level: "projects",
+  },
+  {
+    key: "resend",
+    label: "Resend",
+    icon: SiResend,
+    category: "backend",
+    level: "projects",
   },
   {
     key: "python",
@@ -131,6 +183,20 @@ export const technologies: Technology[] = [
     description: "Gestión de bases de datos relacionales.",
   },
   {
+    key: "supabase",
+    label: "Supabase",
+    icon: SiSupabase,
+    category: "database",
+    level: "projects",
+  },
+  {
+    key: "postgresql",
+    label: "PostgreSQL",
+    icon: SiPostgresql,
+    category: "database",
+    level: "projects",
+  },
+  {
     key: "mongodb",
     label: "MongoDB",
     icon: SiMongodb,
@@ -145,6 +211,27 @@ export const technologies: Technology[] = [
     category: "tools",
     level: "projects",
     description: "Control de versiones para un desarrollo colaborativo eficaz.",
+  },
+  {
+    key: "github-actions",
+    label: "GitHub Actions",
+    icon: SiGithubactions,
+    category: "tools",
+    level: "projects",
+  },
+  {
+    key: "vitest",
+    label: "Vitest",
+    icon: SiVitest,
+    category: "tools",
+    level: "projects",
+  },
+  {
+    key: "vercel",
+    label: "Vercel",
+    icon: SiVercel,
+    category: "tools",
+    level: "projects",
   },
 ];
 

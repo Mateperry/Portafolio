@@ -10,6 +10,58 @@ import phoneComparatorImage from "../assets/images/pccomparador.webp";
  */
 export const projects: Project[] = [
   {
+    slug: "crochet-studio",
+    title: "Crochet Studio",
+    summary:
+      "Tienda online de amigurumis con catálogo por categorías, carrito y panel de administración.",
+    description: [
+      "Crochet Studio es una tienda online de amigurumis (muñecos tejidos a mano). Muestra el catálogo por categorías, permite armar un carrito y tiene un panel de administración para gestionar los productos.",
+      "El frontend está hecho con React y Vite, con Tailwind CSS para los estilos y React Query para los datos remotos. El backend es Supabase: base de datos PostgreSQL con políticas RLS y funciones RPC, autenticación y almacenamiento de imágenes. Se despliega en Vercel.",
+    ],
+    highlights: [
+      "Catálogo de productos por categorías.",
+      "Carrito de compras.",
+      "Panel de administración para gestionar productos.",
+      "Seguridad a nivel de fila (RLS) en PostgreSQL.",
+    ],
+    stack: ["react", "vite", "tailwind", "react-query", "supabase", "postgresql", "vercel"],
+    kind: "fullstack",
+    // Pendiente de Mateo: URL de la demo e imagen del proyecto (no se inventan)
+    image: "",
+    demoUrl: "",
+    repoUrl: "https://github.com/Mateperry/CrochetStudio",
+    architecture: [
+      "React + React Query (Vercel)",
+      "Supabase Auth",
+      "PostgreSQL con RLS y funciones RPC",
+      "Supabase Storage",
+    ],
+    featured: true,
+  },
+  {
+    slug: "portafolio",
+    title: "Este portafolio",
+    summary:
+      "Portafolio personal con sistema de diseño propio, tema claro y oscuro, y una API serverless para el formulario de contacto.",
+    description: [
+      "El sitio que estás viendo. Está hecho con React y TypeScript, con un sistema de diseño de tokens y vidrio esmerilado en Tailwind CSS, y modo claro, oscuro y del sistema.",
+      "El formulario de contacto envía a una función serverless propia en Vercel que valida los datos con el mismo esquema zod que usa el navegador, filtra spam sin avisar al bot y entrega el mensaje con Resend. Tiene pruebas con Vitest y CI en GitHub Actions.",
+    ],
+    highlights: [
+      "Validación compartida entre navegador y servidor.",
+      "Anti-spam con campo trampa y tiempo mínimo de llenado.",
+      "Tema claro, oscuro y del sistema sin parpadeo al recargar.",
+      "Accesibilidad: navegación por teclado, foco visible y contraste AA.",
+    ],
+    stack: ["react", "typescript", "tailwind", "vercel-functions", "zod", "resend", "vitest", "github-actions"],
+    kind: "fullstack",
+    image: "",
+    demoUrl: "",
+    repoUrl: "https://github.com/Mateperry/Portafolio",
+    architecture: ["React + TypeScript (Vercel)", "Función serverless /api/contact", "Resend"],
+    featured: true,
+  },
+  {
     slug: "peliculas",
     title: "Página de películas",
     summary:
@@ -35,7 +87,8 @@ export const projects: Project[] = [
     videoUrl: "https://www.youtube.com/watch?v=vragRLCSECA",
     docsUrl: "https://github.com/Mateperry/Peliculas#readme",
     architecture: ["React + React Router (Vercel)", "API de The Movie DB"],
-    featured: true,
+    // Sigue en /proyectos; el inicio destaca los tres proyectos Full Stack
+    featured: false,
   },
   {
     slug: "deportes",
@@ -60,7 +113,7 @@ export const projects: Project[] = [
     demoUrl: "https://deports-amrm.vercel.app",
     repoUrl: "https://github.com/Mateperry/deports",
     architecture: ["React + React Router (Vercel)", "API-FOOTBALL"],
-    featured: true,
+    featured: false,
   },
   {
     slug: "comparador-moviles",
