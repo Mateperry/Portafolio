@@ -34,6 +34,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Mateperry/Peliculas",
     videoUrl: "https://www.youtube.com/watch?v=vragRLCSECA",
     docsUrl: "https://github.com/Mateperry/Peliculas#readme",
+    architecture: ["React + React Router (Vercel)", "API de The Movie DB"],
     featured: true,
   },
   {
@@ -58,6 +59,7 @@ export const projects: Project[] = [
     image: sportsImage,
     demoUrl: "https://deports-amrm.vercel.app",
     repoUrl: "https://github.com/Mateperry/deports",
+    architecture: ["React + React Router (Vercel)", "API-FOOTBALL"],
     featured: true,
   },
   {
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     image: phoneComparatorImage,
     demoUrl: "https://front-cel.vercel.app",
     repoUrl: "https://github.com/Mateperry/Front-cel",
+    architecture: ["React (Vercel)", "API REST en Node.js", "MySQL"],
     featured: true,
   },
 ];
@@ -97,6 +100,13 @@ export function getProjectBySlug(slug: string | undefined): Project | undefined 
   return projects.find((project) => project.slug === slug);
 }
 
+const KIND_ORDER: Record<Project["kind"], number> = { fullstack: 0, frontend: 1 };
+
+/** Proyectos ordenados: Full Stack primero, luego el orden del arreglo. */
+export function getOrderedProjects(): Project[] {
+  return [...projects].sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+}
+
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
+  return getOrderedProjects().filter((project) => project.featured);
 }

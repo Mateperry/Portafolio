@@ -30,6 +30,13 @@ export interface Project {
   videoUrl?: string;
   docsUrl?: string;
   featured: boolean;
+  /** Campos del caso de estudio: si faltan, la sección no se muestra. */
+  problem?: string;
+  solution?: string;
+  /** Capas de la arquitectura en orden, de la interfaz a los datos. */
+  architecture?: string[];
+  challenges?: string[];
+  role?: string;
 }
 
 export interface Profile {
