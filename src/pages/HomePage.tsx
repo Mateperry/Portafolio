@@ -1,6 +1,7 @@
 import PageMeta from "../components/layout/PageMeta";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
+import Tilt from "../components/ui/Tilt";
 import { profile } from "../data/profile";
 import AboutPreview from "../features/about/AboutPreview";
 import FeaturedProjects from "../features/projects/FeaturedProjects";
@@ -27,7 +28,8 @@ const HomePage = () => {
           </div>
         </div>
 
-        <Card className="mx-auto w-full max-w-sm overflow-hidden p-2 md:max-w-none">
+        <Tilt className="mx-auto w-full max-w-sm md:max-w-none">
+        <Card className="overflow-hidden p-2">
           <img
             src={profile.photo}
             srcSet={profile.photoSrcSet}
@@ -39,6 +41,7 @@ const HomePage = () => {
             className="aspect-square w-full rounded-md object-cover"
           />
         </Card>
+        </Tilt>
       </section>
 
       <SkillsSection />
