@@ -52,6 +52,8 @@ export interface Profile {
   email: string;
   photo: string;
   photoSrcSet?: string;
+  /** Versión pequeña de la foto para la barra de navegación. */
+  avatar: string;
   links: {
     github: string;
     linkedin: string;

@@ -1,6 +1,7 @@
 import type { Profile } from "./types";
 import photo from "../assets/images/Mateo.avif";
 import photo640 from "../assets/images/Mateo-640.webp";
+import avatar from "../assets/images/Mateo-96.webp";
 
 // Datos públicos del perfil. Header, Inicio, Sobre mí y Contacto leen de aquí.
 export const profile: Profile = {
@@ -19,6 +20,7 @@ export const profile: Profile = {
   email: "castromateo2004@gmail.com",
   photo,
   photoSrcSet: `${photo640} 640w, ${photo} 1024w`,
+  avatar,
   links: {
     github: "https://github.com/Mateperry",
     linkedin: "",

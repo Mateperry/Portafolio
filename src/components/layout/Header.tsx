@@ -88,12 +88,13 @@ const Header = () => {
         )}
       >
         <NavLink to="/" className="flex items-center gap-2 rounded-full pr-2" aria-label={`${profile.name}, ir al inicio`}>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-mono text-sm font-semibold text-accent-ink"
-          >
-            MC
-          </span>
+          <img
+            src={profile.avatar}
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover ring-2 ring-accent/60"
+          />
           <span className="hidden text-sm font-semibold text-ink sm:inline">{profile.name}</span>
         </NavLink>
 

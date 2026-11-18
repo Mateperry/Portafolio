@@ -36,8 +36,13 @@ const SkillsSection = () => {
                     const Icon = tech.icon;
                     return (
                       <li key={tech.key} className="flex items-center justify-between gap-3">
-                        <span className="flex items-center gap-2 text-sm text-ink">
-                          <Icon aria-hidden="true" className="h-4 w-4 text-ink-muted" />
+                        <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
+                          <span
+                            aria-hidden="true"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent-soft text-accent"
+                          >
+                            <Icon className="h-[18px] w-[18px]" />
+                          </span>
                           {tech.label}
                         </span>
                         <Badge tone={LEVEL_TONES[tech.level]} className="shrink-0">

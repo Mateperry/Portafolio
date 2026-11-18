@@ -10,7 +10,7 @@ interface ChipBaseProps {
 
 const chipClasses = (className?: string, interactive = false, selected = false) =>
   cn(
-    "glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs text-ink",
+    "glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-xs font-medium text-ink",
     interactive &&
       "cursor-pointer transition-colors hover:bg-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent",
     selected && "bg-accent text-accent-ink hover:bg-accent/90",
@@ -20,7 +20,7 @@ const chipClasses = (className?: string, interactive = false, selected = false) 
 /** Chip de solo lectura (tecnologías). */
 export const Chip = ({ icon: Icon, className, children }: ChipBaseProps) => (
   <span className={chipClasses(className)}>
-    {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5 text-accent" />}
+    {Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />}
     {children}
   </span>
 );
